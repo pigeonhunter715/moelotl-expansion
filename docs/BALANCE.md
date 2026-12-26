@@ -1,6 +1,6 @@
 # 萌螈丹药平衡记录
 
-本地开发版基于 v0.2.2（eb7aae9）。保留药材用量、产出、研究和服药资格。参照 RimWorld 1.6、MoeLotl Race 和 MoeLotl: Rigor Mortis。比较使用项目的 2026-10-03 Def 快照和本地前置程序集。下列上限与价格区间是本次调校选择。
+v0.3.0 基于 v0.2.2（eb7aae9）。保留药材用量、产出、研究和服药资格。参照 RimWorld 1.6、MoeLotl Race 和 MoeLotl: Rigor Mortis。比较使用项目的 2026-10-03 Def 快照和本地前置程序集。下列上限与价格区间是本次调校选择。
 
 ## 常用丹药与装备
 
