@@ -25,7 +25,7 @@ namespace MoeLotlExpansionTests
             if (Enabled || GenCommandLine.CommandLineArgPassed("mx-functional")) new Harmony("pigeonhunter715.moelotl.expansion.tests").PatchAll(typeof(SmokeLog).Assembly);
             if (Enabled) LongEventHandler.ExecuteWhenFinished(() =>
             {
-                Write("DEFS_LOADED");
+                Write("DEFS_LOADED module=" + typeof(MedicinePendant).Module.ModuleVersionId);
                 Write("PATCHED_METHODS " + Harmony.GetAllPatchedMethods().Count(m => Harmony.GetPatchInfo(m).Owners.Contains("pigeonhunter715.moelotl.expansion")));
             });
         }
@@ -190,7 +190,9 @@ namespace MoeLotlExpansionTests
             VerifyDispelAcrossFourTargets(map);
             foreach (string furnaceName in new[] { "Axolotl_AlchemyStove_Neolithic", "Axolotl_AlchemyStove_Industrial" })
             {
-                var furnace = (Building_AlchemyStove_Base)ThingMaker.MakeThing(Def(furnaceName));
+                var furnaceDef = Def(furnaceName);
+                var furnace = (Building_AlchemyStove_Base)ThingMaker.MakeThing(furnaceDef,
+                    furnaceDef.MadeFromStuff ? GenStuff.DefaultStuffFor(furnaceDef) : null);
                 GenSpawn.Spawn(furnace, CellFinder.RandomClosewalkCellNear(map.Center, map, 15), map);
                 foreach (var batch in new[] { (Key: "Recovery", Yield: 50), (Key: "Dispel", Yield: 25), (Key: "Combat", Yield: 25), (Key: "Capacity", Yield: 3), (Key: "Purify", Yield: 3) })
                 {

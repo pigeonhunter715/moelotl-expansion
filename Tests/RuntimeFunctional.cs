@@ -18,13 +18,16 @@ namespace MoeLotlExpansionTests
     internal static class LandingProbe
     {
         internal static AxolotlCaughtOne Target;
+        internal static Pawn Landed;
         internal static bool? Notified;
         internal static bool Impact;
         private static void Postfix(AxolotlPawnMoveFlyer __instance, bool __runOriginal)
         {
-            if (__instance == Target) Notified = __runOriginal;
+            if (__instance != Target) return;
+            // Check respawn here, before the subsequent randomized impact can kill the pawn.
+            if (__instance.GetPawn?.Spawned == true) Landed = __instance.GetPawn;
+            Notified = __runOriginal;
         }
-
     }
 
     [HarmonyPatch(typeof(AxolotlCaughtOne), nameof(AxolotlCaughtOne.AffectPawn))]
@@ -44,7 +47,7 @@ namespace MoeLotlExpansionTests
         private Pawn actor, other, zombie;
         private Map map;
         public static Pawn ObservedAttacker, ObservedTarget;
-        public static int Costs, DispelCalls, ProjectileHits;
+        public static int Costs, DispelCalls, ProjectileHits, MeleeHits;
         public static float ActualDispel;
         public FunctionalGame(Game game) { }
         private static ThingDef Def(string name) => DefDatabase<ThingDef>.GetNamed(name);
@@ -75,10 +78,11 @@ namespace MoeLotlExpansionTests
         private void Equip(string name)
         {
             foreach (var weapon in actor.equipment.AllEquipmentListForReading.ToList()) { actor.equipment.Remove(weapon); weapon.Destroy(); }
-            actor.equipment.AddEquipment((ThingWithComps)Make(name));
+            var def = Def(name);
+            actor.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null));
         }
         private static void Observe(Pawn attacker, Pawn target)
-        { ObservedAttacker = attacker; ObservedTarget = target; Costs = DispelCalls = ProjectileHits = 0; ActualDispel = 0; }
+        { ObservedAttacker = attacker; ObservedTarget = target; Costs = DispelCalls = ProjectileHits = MeleeHits = 0; ActualDispel = 0; }
         public override void GameComponentUpdate()
         {
             if (!GenCommandLine.CommandLineArgPassed("mx-functional") || finished || Current.ProgramState != ProgramState.Playing || Find.CurrentMap == null || LongEventHandler.AnyEventNowOrWaiting) return;
@@ -117,15 +121,18 @@ namespace MoeLotlExpansionTests
                 caught.zombie = zombie;
                 caught.cell = dest;
                 LandingProbe.Target = caught;
+                LandingProbe.Landed = null;
                 LandingProbe.Notified = null;
                 LandingProbe.Impact = false;
                 GenSpawn.Spawn(caught, dest, map);
                 for (int i = 0; i < 90 && !caught.Destroyed; i++) yield return 1;
-                Check(caught.Destroyed && victim.Spawned && caught.GetPawn == victim, "caught victim landed");
+                SmokeLog.Write($"LANDING destroyed={caught.Destroyed} spawned={victim.Spawned} dead={victim.Dead} notified={LandingProbe.Notified} impact={LandingProbe.Impact}");
+                Check(caught.Destroyed && LandingProbe.Landed == victim && (victim.Spawned || victim.Dead), "caught victim landed");
                 Check(LandingProbe.Notified == cultivated, "original skill callback=" + cultivated);
                 Check(LandingProbe.Impact, "caught impact completed");
                 LandingProbe.Target = null;
-                victim.DeSpawn();
+                LandingProbe.Landed = null;
+                if (victim.Spawned) victim.DeSpawn();
             }
             var pendant = Wear(actor); var zp = Wear(zombie);
             var qi = actor.TryGetComp<CompAxolotlEnergy>();
@@ -342,15 +349,16 @@ namespace MoeLotlExpansionTests
             Equip("Axolotl_WindWrappingSword"); qi.IsChangeLotiWeaponMode = true; qi.Energy = qi.EnergyMax;
             Check(MedicineService.TryUse(Pill("Dispel"), actor).Accepted, "dispel enabled for native attacks");
             Observe(actor, zombie);
-            for (int i = 0; i < 12 && Costs == 0; i++)
+            // Passive qi costs also occur on a miss. Stop at the first actual sword hit.
+            for (int i = 0; i < 12 && MeleeHits == 0; i++)
             {
                 Move(zombie, Cell(-1, 4));
                 Hold(zombie);
                 actor.meleeVerbs.TryMeleeAttack(zombie, actor.equipment.Primary.TryGetComp<CompEquippable>().AllVerbs.First(v => v.IsMeleeAttack));
                 yield return 200;
             }
-            SmokeLog.Write("MELEE costs=" + Costs + " dispels=" + DispelCalls + " amount=" + ActualDispel);
-            Check(Costs > 0 && DispelCalls == 1 && ActualDispel > 0, "native qi sword hit dispels once without duplicate damage hooks");
+            SmokeLog.Write("MELEE costs=" + Costs + " hits=" + MeleeHits + " dispels=" + DispelCalls + " amount=" + ActualDispel);
+            Check(MeleeHits == 1 && Costs > 0 && DispelCalls == 1 && ActualDispel > 0, "native qi sword hit dispels once without duplicate damage hooks");
 
             // Real four-shot volley and actual travelling projectiles.
             Move(actor, Cell(-4, 5)); Move(zombie, Cell(4, 5));
@@ -414,6 +422,15 @@ namespace MoeLotlExpansionTests
         {
             if (comp.Zombie == FunctionalGame.ObservedTarget && num == -10f)
             { FunctionalGame.DispelCalls++; FunctionalGame.ActualDispel += __state - comp.Malevolent; }
+        }
+    }
+    [HarmonyPatch(typeof(Verb_MeleeAttackDamage), "ApplyMeleeDamageToTarget")]
+    internal static class ObserveMeleeHit
+    {
+        private static void Prefix(Verb_MeleeAttackDamage __instance, LocalTargetInfo target)
+        {
+            if (FunctionalGame.ObservedAttacker != null && __instance.CasterPawn == FunctionalGame.ObservedAttacker &&
+                target.Pawn == FunctionalGame.ObservedTarget) FunctionalGame.MeleeHits++;
         }
     }
     [HarmonyPatch(typeof(Projectile), "Impact")]

@@ -112,21 +112,25 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--rimsearcher", type=Path)
     args = parser.parse_args()
-    for folder in ("About", "1.6/Defs", "Languages"):
+    for folder in ("About", "Defs", "Languages"):
         for path in (ROOT / folder).rglob("*.xml"):
             ET.parse(path)
-    ET.parse(ROOT / "LoadFolders.xml")
+    folders = ET.parse(ROOT / "LoadFolders.xml").getroot()
+    versions = ["1.6", "1.7"]
+    for version in versions:
+        check([n.text for n in folders.findall(f"v{version}/li")] == ["/", version],
+              f"Expected shared data and only the {version} assembly directory")
     ET.parse(ROOT / "Source/MoeLotlExpansion.csproj")
     meta = ET.parse(ROOT / "About/About.xml").getroot()
     check(meta.findtext("packageId") == "pigeonhunter715.moelotl.expansion", "Package ID changed")
-    check([n.text for n in meta.findall("supportedVersions/li")] == ["1.6"], "Unverified game version advertised")
+    check([n.text for n in meta.findall("supportedVersions/li")] == versions, "Unverified game version advertised")
     check({n.text for n in meta.findall("modDependencies/li/packageId")} ==
           {"hentailoliteam.axolotl", "fxz.moelotlzombie.update", "brrainz.harmony"}, "Dependency declaration mismatch")
-    items = indexed("1.6/Defs/ThingDefs/Medicines.xml", "ThingDef")
-    effects = indexed("1.6/Defs/HediffDefs/MedicineEffects.xml", "HediffDef")
-    recipes = indexed("1.6/Defs/RecipeDefs/Medicines.xml", "RecipeDef")
-    group_recipes = indexed("1.6/Defs/RecipeDefs/MedicineBatch.xml", "RecipeDef")
-    preparations = indexed("1.6/Defs/ThingDefs/Preparations.xml", "ThingDef")
+    items = indexed("Defs/ThingDefs/Medicines.xml", "ThingDef")
+    effects = indexed("Defs/HediffDefs/MedicineEffects.xml", "HediffDef")
+    recipes = indexed("Defs/RecipeDefs/Medicines.xml", "RecipeDef")
+    group_recipes = indexed("Defs/RecipeDefs/MedicineBatch.xml", "RecipeDef")
+    preparations = indexed("Defs/ThingDefs/Preparations.xml", "ThingDef")
     effect_names = {f'MX_{key}Effect' for key, spec in EXPECTED.items() if spec['ticks']}
     check(len(items) == len(recipes) == len(EXPECTED) and set(effects) == effect_names, "Medicine count mismatch")
     check(set(group_recipes) == {name + 'x5' for name in recipes}, 'Bench batch recipes must match the eleven original recipes')
@@ -230,9 +234,9 @@ def main():
     taiyin_ingredients = {'AxoZombieTailE': 3, 'AxoZombieTailD': 30, 'RM_OvercastWood': 300,
                          'RM_InsectBlood': 3000, 'Axolotl_JadeEssencePowder': 3000}
     taiyin_research = {'Axolotl_Research_HeavenlyTopArmor', 'Axolotl_RM_Zombies', 'Axolotl_Research_Alchemy_Industrial'}
-    taiyin_items = indexed('1.6/Defs/ThingDefs/Taiyin.xml', 'ThingDef')
+    taiyin_items = indexed('Defs/ThingDefs/Taiyin.xml', 'ThingDef')
     taiyin = taiyin_items['MX_TaiyinPill']
-    taiyin_recipe = indexed('1.6/Defs/RecipeDefs/Taiyin.xml', 'RecipeDef')['MX_MakeTaiyinPreparation']
+    taiyin_recipe = indexed('Defs/RecipeDefs/Taiyin.xml', 'RecipeDef')['MX_MakeTaiyinPreparation']
     check_recipe_quantity_text(taiyin_recipe, taiyin_items['MX_TaiyinPreparation'].findtext('label'))
     for entry in (taiyin_recipe, taiyin_items['MX_TaiyinPreparation']):
         check('太阴丹 ×1' in entry.findtext('description'), 'Taiyin: displayed furnace quantity')
@@ -254,8 +258,8 @@ def main():
     description = (ROOT / 'docs/TAIYIN_PILL.md').read_text(encoding='utf-8').split('## 游戏内物品描述（定稿）', 1)[1].strip()
     check(' '.join(taiyin.findtext('description').split()) == ' '.join(description.split()), 'Taiyin approved item text')
     graphic = taiyin.findtext('graphicData/texPath')
-    check((ROOT / f'1.6/Textures/{graphic}.png').is_file(), 'Taiyin finished texture')
-    taiyin_effects = indexed('1.6/Defs/HediffDefs/Taiyin.xml', 'HediffDef')
+    check((ROOT / f'Textures/{graphic}.png').is_file(), 'Taiyin finished texture')
+    taiyin_effects = indexed('Defs/HediffDefs/Taiyin.xml', 'HediffDef')
     effect = taiyin_effects['MX_TaiyinEffect']
     check(modifiers(effect, 'statFactors') == {'IncomingDamageFactor': .80, 'MeleeDamageFactor': 1.20,
                                                'MeleeCooldownFactor': .80, 'MoveSpeed': 1.15, 'RM_MalevolentFactor': 1.25}, 'Taiyin stat factors')
@@ -267,8 +271,8 @@ def main():
     industry = modifiers(effects["MX_IndustryEffect"], "statFactors")
     for stat in ("ResearchSpeed", "GeneralLaborSpeed", "ConstructionSpeed"):
         check(abs(industry["WorkSpeedGlobal"] * industry[stat] - 1.155) < 1e-9, f"{stat}: combined multiplier")
-    pendant = indexed('1.6/Defs/ThingDefs/MedicinePendant.xml', 'ThingDef')['MX_MedicinePendant']
-    pendant_recipe = indexed('1.6/Defs/RecipeDefs/MedicinePendant.xml', 'RecipeDef')['MX_MakeMedicinePendant']
+    pendant = indexed('Defs/ThingDefs/MedicinePendant.xml', 'ThingDef')['MX_MedicinePendant']
+    pendant_recipe = indexed('Defs/RecipeDefs/MedicinePendant.xml', 'RecipeDef')['MX_MakeMedicinePendant']
     cost = {'Jade': 20, 'Gold': 2, 'Axolotl_JadeEssencePowder': 8, 'Cloth': 5}
     check({n.tag: int(n.text) for n in pendant.findall('costList/*')} == cost, 'Pendant cost list')
     check({n.findtext('filter/thingDefs/li'): int(n.findtext('count')) for n in pendant_recipe.findall('ingredients/li')} == cost, 'Pendant recipe ingredients')

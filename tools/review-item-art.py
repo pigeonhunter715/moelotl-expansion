@@ -64,7 +64,7 @@ def main():
             assert raw.size==guide.size==(1024,1024)
             im=finish(raw,guide);im.save(args.source/(name+'.png'))
         else:
-            im=Image.open(ROOT/'1.6/Textures/Things/Item/MoeLotl'/(name+'.png')).convert('RGBA')
+            im=Image.open(ROOT/'Textures/Things/Item/MoeLotl'/(name+'.png')).convert('RGBA')
         a=np.array(im.getchannel('A'));border=np.concatenate((a[0],a[-1],a[:,0],a[:,-1]))
         assert a.min()==0 and a.max()==255 and not border.any(),name
         assert 0.07<(a>0).mean()<0.7,(name,'alpha occupancy')
@@ -77,7 +77,7 @@ def main():
         ds.text((x+10,y+142),label,font=font,fill='#30343b')
         ds.text((x+10,y+175),'128 / 64 / 32 px',font=fontsmall,fill='#555555')
         if args.publish and name in selected:
-            dest=ROOT/'1.6/Textures/Things/Item/MoeLotl';dest.mkdir(parents=True,exist_ok=True)
+            dest=ROOT/'Textures/Things/Item/MoeLotl';dest.mkdir(parents=True,exist_ok=True)
             im.save(dest/(name+'.png'))
     sheet.save(args.source/'art-preview.png');small.save(args.source/'art-small.png')
     print(args.source/'art-preview.png');print(args.source/'art-small.png')

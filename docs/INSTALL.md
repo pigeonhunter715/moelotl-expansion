@@ -1,10 +1,12 @@
-# 萌螈丹药扩展 v0.3.0
+# 萌螈丹药扩展 v0.3.1
 
-适用 RimWorld 1.6。需要 Harmony、MoeLotl Race、MoeLotl: Rigor Mortis，以及它们的前置模组 HAR 和 Custom Quest Framework。
+适用 RimWorld 1.6 和 1.7。需要 Harmony、MoeLotl Race、MoeLotl: Rigor Mortis，以及它们的前置模组 HAR 和 Custom Quest Framework。
+
+在 RimWorld 1.7.5041 上使用螈僵的 1.6 版程序集时，请保留创意工坊的 [螈僵 1.7 临时兼容补丁](https://steamcommunity.com/sharedfiles/filedetails/?id=3819738079)，排在螈僵之后。它修复螈僵本体的精神状态补丁注册问题。丹药扩展单独处理抓取落地时的轻功通知，二者可以同时使用。1.6 无需为此安装临时补丁。
 
 ## 安装
 
-1. 使用内含编译程序集的 `moelotl-expansion-v0.3.0-rimworld1.6.zip` 安装。GitHub 自动生成的源码压缩包需要先自行编译。
+1. 使用内含编译程序集的 `moelotl-expansion-v0.3.1-rimworld1.6-1.7.zip` 安装。GitHub 自动生成的源码压缩包需要先自行编译。
 2. 解压后把完整 `MoeLotlExpansion` 文件夹放入游戏的 `Mods` 目录。正确路径是 `Mods/MoeLotlExpansion/About/About.xml`，不要多套一层同名目录。
 3. 安装前置模组，在游戏模组菜单中将本扩展排在Harmony、萌螈本体与螈僵扩展之后；依赖本身的先后顺序遵循各自说明。
 4. 启用后重启游戏。已有旧版时用新文件夹完整替换旧扩展目录，避免同时启用两份相同packageId。

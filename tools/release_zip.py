@@ -10,10 +10,11 @@ if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
     raise ValueError("Invalid release version")
 files = {name: ROOT / name for name in (
     "About/About.xml", "LoadFolders.xml", "1.6/Assemblies/MoeLotlExpansion.dll",
+    "1.7/Assemblies/MoeLotlExpansion.dll",
     "VERSION", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md",
 )}
 files["README.md"] = ROOT / "docs/INSTALL.md"
-for pattern in ("1.6/Defs/*/*.xml", "1.6/Textures/Things/Item/MoeLotl/MX_*.png",
+for pattern in ("Defs/*/*.xml", "Textures/Things/Item/MoeLotl/MX_*.png",
                 "Languages/*/Keyed/*.xml"):
     matches = sorted(ROOT.glob(pattern))
     if not matches:
@@ -22,7 +23,7 @@ for pattern in ("1.6/Defs/*/*.xml", "1.6/Textures/Things/Item/MoeLotl/MX_*.png",
 
 out = ROOT / "artifacts/releases"
 out.mkdir(parents=True, exist_ok=True)
-archive = out / f"moelotl-expansion-v{version}-rimworld1.6.zip"
+archive = out / f"moelotl-expansion-v{version}-rimworld1.6-1.7.zip"
 hashes = {}
 with ZipFile(archive, "w") as package:
     for name, source in sorted(files.items()):

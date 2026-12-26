@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reproducible 360-day batch-production pressure model for the four-furnace plan.
 
-The model reads the real 1.6 Defs at runtime:
+The model reads the shared Defs at runtime:
   * ThingDefs/Medicines.xml: Axolotl.CompProperties_PillStuffNeed supplies the
     required preparation count, furnace progress (RefineNeedCount), and
     finished-pill yield (FinishGetCount).
@@ -76,7 +76,7 @@ DIRECT = (
 )
 
 def load_batch_recipes() -> dict[str, dict]:
-    path = ROOT / "1.6/Defs/RecipeDefs/MedicineBatch.xml"
+    path = ROOT / "Defs/RecipeDefs/MedicineBatch.xml"
     bills = {}
     for recipe in ET.parse(path).getroot().findall("RecipeDef"):
         name = recipe.findtext("defName")
@@ -93,7 +93,7 @@ def load_batch_recipes() -> dict[str, dict]:
 
 
 def load_batch_inputs(recipes: dict[str, dict]) -> dict[str, dict]:
-    path = ROOT / "1.6/Defs/ThingDefs/Medicines.xml"
+    path = ROOT / "Defs/ThingDefs/Medicines.xml"
     defs = {thing.findtext("defName"): thing for thing in ET.parse(path).getroot().findall("ThingDef")}
     result = {}
     for name in PILLS:

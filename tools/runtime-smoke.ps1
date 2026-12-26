@@ -1,10 +1,12 @@
 [CmdletBinding()]
-param([string]$ConfigPath = (Join-Path $PSScriptRoot '../build.local.json'), [switch]$Functional, [switch]$CoreOnly, [switch]$ReleasePackage)
+param([string]$ConfigPath = (Join-Path $PSScriptRoot '../build.local.json'), [ValidateSet('1.6','1.7')][string]$GameVersion = '1.6', [switch]$Functional, [switch]$CoreOnly, [switch]$ReleasePackage)
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $config = Get-Content -LiteralPath $ConfigPath -Raw | ConvertFrom-Json
 $runtime = Join-Path $repo 'artifacts/runtime'
 if ($ReleasePackage) { $runtime = Join-Path $repo 'artifacts/runtime-release' }
+$exe = 'RimWorldWin64.exe'
+if ($GameVersion -eq '1.7') { $runtime += '17'; $exe = 'RimWorld.exe' }
 $game = Join-Path $runtime 'game'
 $save = Join-Path $runtime 'save'
 if ($CoreOnly) {
@@ -24,15 +26,15 @@ if ($CoreOnly) {
     $coreMods.Save($coreModsPath)
 }
 # This script uses a prepared, isolated game directory. Never use a player's game directory.
-if (-not (Test-Path -LiteralPath (Join-Path $game 'RimWorldWin64.exe'))) { throw 'Prepare artifacts/runtime/game with the 1.6 executable, Data/Managed junctions, and only the required dependency Mods junctions first.' }
-$running = Get-Process -Name RimWorldWin64 -ErrorAction SilentlyContinue | Where-Object Path -eq (Join-Path $game 'RimWorldWin64.exe')
+if (-not (Test-Path -LiteralPath (Join-Path $game $exe))) { throw "Prepare the isolated $GameVersion game under $game first." }
+$running = Get-Process -Name ([IO.Path]::GetFileNameWithoutExtension($exe)) -ErrorAction SilentlyContinue | Where-Object Path -eq (Join-Path $game $exe)
 if ($running) { throw 'Close the previous isolated test process before rebuilding.' }
 $testMod = Join-Path $game 'Mods/MXRuntimeTests'
 New-Item -ItemType Directory -Force -Path (Join-Path $testMod 'About'), (Join-Path $testMod 'Assemblies'), (Join-Path $save 'Config') | Out-Null
-'<ModMetaData><name>MoeLotl Expansion Isolated Tests</name><author>local test harness</author><packageId>pigeonhunter715.moelotl.expansion.tests</packageId><supportedVersions><li>1.6</li></supportedVersions><loadAfter><li>pigeonhunter715.moelotl.expansion</li></loadAfter></ModMetaData>' | Set-Content -LiteralPath (Join-Path $testMod 'About/About.xml') -Encoding utf8
-$references = @('mscorlib.dll', 'System.dll', 'System.Core.dll') | ForEach-Object { Join-Path $config.frameworkReferenceDir $_ }
-$references += @('Assembly-CSharp.dll', 'UnityEngine.CoreModule.dll', 'UnityEngine.ScreenCaptureModule.dll', 'netstandard.dll') | ForEach-Object { Join-Path $config.rimWorldManagedDir $_ }
-$references += @($config.axolotlDll, $config.rigorMortisDll, $config.harmonyDll, (Join-Path $game 'Mods/MoeLotlExpansion/1.6/Assemblies/MoeLotlExpansion.dll'))
+'<ModMetaData><name>MoeLotl Expansion Isolated Tests</name><author>local test harness</author><packageId>pigeonhunter715.moelotl.expansion.tests</packageId><supportedVersions><li>1.6</li><li>1.7</li></supportedVersions><loadAfter><li>pigeonhunter715.moelotl.expansion</li></loadAfter></ModMetaData>' | Set-Content -LiteralPath (Join-Path $testMod 'About/About.xml') -Encoding utf8
+. (Join-Path $PSScriptRoot 'references.ps1')
+$references = @(Get-GameReferences $config $GameVersion)
+$references += Join-Path $game "Mods/MoeLotlExpansion/$GameVersion/Assemblies/MoeLotlExpansion.dll"
 $argsCompile = @('/noconfig', '/nologo', '/nostdlib+', '/target:library', '/langversion:latest', '/warnaserror+', ('/out:' + (Join-Path $testMod 'Assemblies/MXRuntimeTests.dll')))
 $argsCompile += $references | ForEach-Object { '/reference:' + $_ }
 $argsCompile += Join-Path $repo 'Tests/RuntimeSmoke.cs'
@@ -55,6 +57,6 @@ $engineLog = Join-Path $runtime 'smoke.log'
 if (Test-Path -LiteralPath $engineLog) { Move-Item -LiteralPath $engineLog -Destination (Join-Path $runtime ('smoke-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff') + '.log')) }
 $launchArgs = @('-quicktest', '-mx-smoke', '-screen-width', '1280', '-screen-height', '900', '-screen-fullscreen', '0', ('-savedatafolder="' + $save + '"'), '-logFile', ('"' + (Join-Path $runtime 'smoke.log') + '"'))
 if ($Functional) { $launchArgs[1] = '-mx-functional' }
-$process = Start-Process -FilePath (Join-Path $game 'RimWorldWin64.exe') -ArgumentList $launchArgs -WorkingDirectory $game -WindowStyle Hidden -PassThru
+$process = Start-Process -FilePath (Join-Path $game $exe) -ArgumentList $launchArgs -WorkingDirectory $game -WindowStyle Hidden -PassThru
 $process.Id | Set-Content -LiteralPath (Join-Path $runtime 'process-id.txt')
 Write-Output ('Started isolated smoke test PID ' + $process.Id + '; result: ' + $result)

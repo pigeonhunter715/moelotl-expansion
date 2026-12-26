@@ -2,13 +2,16 @@
 
 ## 构建与打包
 
-源码构建需要 RimWorld 1.6、Harmony、萌螈本体和螈僵扩展的程序集，以及 .NET Framework 4.8 参考程序集和 Roslyn。将 `build.example.json` 复制为 `build.local.json`，填写构建依赖的路径。
+将 `build.example.json` 复制为 `build.local.json`，填写 Roslyn 编译器、萌螈本体与螈僵扩展程序集位置。两个版本共用根目录的 Defs、Textures 和 Languages，使用独立的编译目标。
+
+- 1.6 使用 `rimWorldManagedDir`、`harmonyDll` 和 .NET Framework 4.8 参考程序集。`-RunTests` 的规则测试也使用 .NET Framework 4.8。
+- 1.7 使用 `rimWorld17Dir`（含 Assembly-CSharp.dll、UnityStubs.dll 与 .NET 10 运行库的游戏根目录）和 `harmony17Dll`。运行 `./build.ps1 -GameVersion 1.7` 输出 `1.7/Assemblies/MoeLotlExpansion.dll`。目前萌螈与螈僵均沿用各自的 1.6 程序集。
 
 - 在 PowerShell 中运行 `./build.ps1 -RunTests`，输出 `1.6/Assemblies/MoeLotlExpansion.dll`。
 - 运行 `python tools/validate.py` 检查 Def、配方与设计一致性。可追加 `--rimsearcher <rimsearcher.exe 路径>`，核对外部 Def，并按运行时材料基础价与标准通天仪燃料费检查批量市值。具体口径见[本地平衡记录](BALANCE.md)。
-- 运行 `./tools/package-release.ps1` 生成安装 ZIP、SHA-256 校验文件与逐文件清单。输出位于 `artifacts/releases/`。
+- 配置两个版本的路径后，运行 `./tools/package-release.ps1` 重新编译两个 DLL 并生成安装 ZIP、SHA-256 校验文件与逐文件清单。输出位于 `artifacts/releases/`。
 
-也可用 .NET SDK 构建 `Source/MoeLotlExpansion.csproj`，通过 `RimWorldManagedDir`、`AxolotlDll`、`RigorMortisDll`、`HarmonyDll` 配置依赖。
+仅针对 1.6，也可用 .NET SDK 构建 `Source/MoeLotlExpansion.csproj`，通过 `RimWorldManagedDir`、`AxolotlDll`、`RigorMortisDll`、`HarmonyDll` 配置依赖。
 
 ## 准备隔离测试
 
@@ -20,7 +23,9 @@
 4. 在 `artifacts/runtime/save/Config/ModsConfig.xml` 创建专用启用列表，顺序为Harmony、Core及所需DLC、HAR、CQF、本体、螈僵、本扩展。测试脚本会追加测试模组。
 5. 运行 `./tools/runtime-smoke.ps1`。脚本默认使用仓库的 `artifacts/runtime`，设置该测试配置允许后台运行、静音，并隐藏启动窗口。测试使用正常图形设备；`-nographics` 会引起原版图集初始化错误，不作为加载通过依据。
 
-发行包验收可加 `-ReleasePackage`。在 `artifacts/runtime-release` 按上述结构准备独立环境，把实际 ZIP 解压到 `game/Mods`，使用其中的 DLL 编译测试模组。功能测试与常规回归依次启动，等前一个进程退出后再启动下一个。
+1.7 使用独立的 `artifacts/runtime17`，放置完整游戏根目录（含 RimWorld.exe、运行库、Data、vulkan 和资源文件）和专用 save/Config。将安装包解压进 game/Mods，前置里加入 [螈僵 1.7 临时兼容补丁](https://steamcommunity.com/sharedfiles/filedetails/?id=3819738079)。运行 `./tools/runtime-smoke.ps1 -GameVersion 1.7` 或追加 `-Functional`。Waylith 的引擎日志可能写入系统用户目录下的 Logs/Player.log，根据头部进程号确认，只对照本轮进程。测试结果仍写入独立存档目录下的 mx-smoke.txt。
+
+发行包验收可加 `-ReleasePackage`。在 `artifacts/runtime-release` 或 `artifacts/runtime-release17` 按上述结构准备独立环境，把实际 ZIP 解压到 `game/Mods`，使用其中的 DLL 编译测试模组。功能测试与常规回归依次启动，等前一个进程退出后再启动下一个。
 
 无 DLC 回归可运行 `./tools/runtime-smoke.ps1 -CoreOnly`。它从 `save/Config` 复制配置到独立的 `save-core-only/Config`，只修改副本中的 DLC 启用列表和已知扩展，不改主测试配置。
 
@@ -51,8 +56,10 @@
 
 运行 `./tools/runtime-smoke.ps1 -Functional`，启用独立的 `Tests/RuntimeFunctional.cs`。该模式在真正的游戏地图与tick循环中下达 UseItem、喂药和补货工作，并使用本体缠风剑近战、濯枝连弩连射；不注入镇煞攻击范围。它还建立真实世界商队检查离图用药。
 
-该模式成功标志是 `FUNCTIONAL_COMPLETE`；任一断言失败写入 `FUNCTIONAL_FAIL` 后退出。每次启动保留上一轮结果和引擎日志，避免覆盖失败证据。测试角色的等级、武器与物品由测试装置准备，测试场地转为无屋顶的普通土地；螈僵日晒伤害仅对测试目标禁用，以免与待验证机制混淆。攻击仍走本体命中、伤害、消耗及弹丸流程。
+该模式成功标志是 `FUNCTIONAL_COMPLETE`；任一断言失败写入 `FUNCTIONAL_FAIL` 后退出。每次启动保留上一轮结果和隔离目录下的 smoke.log。Waylith 默认日志需另存。测试角色的等级、武器与物品由测试装置准备，测试场地转为无屋顶的普通土地；螈僵日晒伤害仅对测试目标禁用，以免与待验证机制混淆。攻击仍走本体命中、伤害、消耗及弹丸流程。
 
 补货目标变更场景使用玩家下达的工作，专门覆盖 `TryTakeOrderedJob` 自动设定 `playerForced=true` 的行为。“手动装一枚”使用独立 `MX_LoadPendantOne` JobDef；普通目标补货即使由玩家下达，也必须在交付时按最新目标重算，不能将强制工作误认为不受数量目标约束。
 
 安魂专项使用本体 `Axolotl_MoveFlyer`：自动请求建立后起跳，该次测试飞行延长到240 ticks；检查递送期限没有重置、空中只消费一枚并清煞、落地仍受控。另验证普通离图仍取消待送药。冒烟模式保留递送开始／清除诊断，便于区分真正失败与随机跳跃场景。
+
+抓取落地使用螈僵的 Axolotl_CaughtOne，分无修炼组件的原版殖民者和有组件的萌螈两组。在撞击前检查目标是否已生成，以及原轻功通知方法是否执行。再检查撞击方法完成。撞击伤害按原模组结算，允许产生致命伤。近战镇煞测试以实际命中为准，避免把被动耗气视为击中。

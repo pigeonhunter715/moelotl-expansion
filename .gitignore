@@ -13,6 +13,7 @@
 
 # .NET build and IDE output
 /1.6/Assemblies/
+/1.7/Assemblies/
 /artifacts/
 /build.local.json
 **/[Bb]in/
