@@ -14,6 +14,28 @@ using Verse.AI;
 
 namespace MoeLotlExpansionTests
 {
+    [HarmonyPatch(typeof(AxolotlPawnMoveFlyer), nameof(AxolotlPawnMoveFlyer.FallOnGroundDo))]
+    internal static class LandingProbe
+    {
+        internal static AxolotlCaughtOne Target;
+        internal static bool? Notified;
+        internal static bool Impact;
+        private static void Postfix(AxolotlPawnMoveFlyer __instance, bool __runOriginal)
+        {
+            if (__instance == Target) Notified = __runOriginal;
+        }
+
+    }
+
+    [HarmonyPatch(typeof(AxolotlCaughtOne), nameof(AxolotlCaughtOne.AffectPawn))]
+    internal static class ImpactProbe
+    {
+        private static void Postfix(AxolotlCaughtOne __instance)
+        {
+            if (__instance == LandingProbe.Target) LandingProbe.Impact = true;
+        }
+    }
+
     public sealed class FunctionalGame : GameComponent
     {
         private IEnumerator<int> steps;
@@ -84,6 +106,27 @@ namespace MoeLotlExpansionTests
             zombie = RMUtility.TryCreateZombie(DefDatabase<MutantDef>.GetNamed("RM_GreenZombie"), faction: Faction.OfPlayer);
             AccessTools.Field(typeof(CompYinAndMalevolent), "dontHateSunlight").SetValue(zombie.TryGetComp<CompYinAndMalevolent>(), true);
             GenSpawn.Spawn(zombie, Cell(8, 0), map);
+            foreach (bool cultivated in new[] { false, true })
+            {
+                var kind = cultivated ? DefDatabase<PawnKindDef>.GetNamed("AxolotlCombatant_Physics") : PawnKindDefOf.Colonist;
+                var victim = PawnGenerator.GeneratePawn(kind, Faction.OfPlayer);
+                Check((victim.TryGetComp<Comp_Cultivation>() != null) == cultivated, "victim cultivation=" + cultivated);
+                GenSpawn.Spawn(victim, Cell(7, 5), map);
+                var dest = Cell(-2, 5);
+                var caught = (AxolotlCaughtOne)PawnFlyer.MakeFlyer(Def("Axolotl_CaughtOne"), victim, dest, null, null);
+                caught.zombie = zombie;
+                caught.cell = dest;
+                LandingProbe.Target = caught;
+                LandingProbe.Notified = null;
+                LandingProbe.Impact = false;
+                GenSpawn.Spawn(caught, dest, map);
+                for (int i = 0; i < 90 && !caught.Destroyed; i++) yield return 1;
+                Check(caught.Destroyed && victim.Spawned && caught.GetPawn == victim, "caught victim landed");
+                Check(LandingProbe.Notified == cultivated, "original skill callback=" + cultivated);
+                Check(LandingProbe.Impact, "caught impact completed");
+                LandingProbe.Target = null;
+                victim.DeSpawn();
+            }
             var pendant = Wear(actor); var zp = Wear(zombie);
             var qi = actor.TryGetComp<CompAxolotlEnergy>();
             var policy = Policy(actor);
