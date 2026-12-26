@@ -2,7 +2,7 @@
 
 运行依赖RimWorld、Harmony、MoeLotl Race、MoeLotl: Rigor Mortis及其前置模组。发行包不包含游戏文件、这些模组的程序集或贴图，也不包含测试模组。
 
-丹药与药渡玉佩的 PNG 基于本项目原创底稿，通过 ComfyUI 与 SDXL Base 1.0 辅助制作。SDXL 模型权重适用 CreativeML Open RAIL++-M。发行包提供成品图像。生成过程、提示词和哈希保留在源码仓库的 docs/art 目录。
+当前丹药与药渡玉佩 PNG 通过 OpenAI 内置图像生成工具重绘。沿用本项目的药纹与疏竹玉佩设计，使用萌螈本体的运气丹和螈僵的夜叉珍珠、招魂铃作为画风参考。生成提示词与文件哈希见 [重绘记录](docs/art/redraw-20261226.json)。旧版图像曾使用 ComfyUI 与 SDXL Base 1.0 制作，相关历史记录保留在 docs/art 目录。
 
 中国纹样与玉佩形制参考故宫博物院公开藏品资料，用于形状和寓意研究；未将馆藏照片或第三方Mod图像像素／遮罩复制到成品。传统纹样与药效的对应属于游戏设计。
 

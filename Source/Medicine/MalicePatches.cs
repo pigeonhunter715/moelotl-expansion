@@ -10,7 +10,7 @@ namespace MoeLotlExpansion
     {
         private static void Postfix(CompYinAndMalevolent __instance, ref float __result)
         {
-            if (ZombieMedicineService.Active(__instance.Zombie, MXDefOf.MX_CapacityEffect)) __result *= 1.5f;
+            if (ZombieMedicineService.Active(__instance.Zombie, MXDefOf.MX_CapacityEffect)) __result *= MedicineRules.CapacityMultiplier;
         }
     }
 

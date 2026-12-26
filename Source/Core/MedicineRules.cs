@@ -9,6 +9,8 @@ namespace MoeLotlExpansion.Core
     {
         public const int TicksPerHour = 2500;
         public const int TicksPerDay = 60000;
+        public const float CapacityMultiplier = 1.25f;
+        public const float TaiyinStatMaliceLimit = 3000f;
 
         public static float RecoveryAmount(float capacity, float current)
         {

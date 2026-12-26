@@ -29,6 +29,7 @@ STOVE_PROGRESS_PER_DAY = 50.0 / 9.0
 UPTIME = 0.8
 LINE_RATE = STOVE_PROGRESS_PER_DAY * UPTIME
 REFINED_PROGRESS_PER_UNIT = 1.999994 / 2.0  # Measured 60-tick furnace path.
+FUEL_PER_PROGRESS = 15
 WORK_PER_GAME_HOUR = 2500.0  # workAmount is in ticks at 100% work speed.
 
 FIGHTERS = 5
@@ -41,7 +42,7 @@ PILLS = {
     "Gather": (4.0, 12),
     "Combat": (FIGHTERS * 24.0 / COMBAT_CYCLE_HOURS, 60),
     "Dispel": (10.0, 72),
-    "Purify": (0.1, 3),
+    "Purify": (0.2, 3),
     "Capacity": (0.1, 3),
     "Rescue": (0.3, 9),
 }
@@ -139,22 +140,39 @@ def scenario_demands(demand, continuous_combat):
     return streams
 
 
-def run(continuous_combat=False):
+def print_supply(label, progress, batches, powder, bench):
+    # Whole upstream bills, rounding once across the full horizon. The reserve
+    # is a planning allowance; the furnace retains unused fuel between batches.
+    nominal = progress * FUEL_PER_PROGRESS
+    fuel = nominal + batches  # One unit of headroom per started batch.
+    mills = math.ceil(powder / 40)
+    refineries = math.ceil(fuel / 35)
+    hours = (bench + mills * 3000 + refineries * 2000) / (WORK_PER_GAME_HOUR * DAYS)
+    print(f"{label}: nominal {nominal / DAYS:.2f} fuel/day, budget {fuel / DAYS:.2f} fuel/day, "
+          f"{mills * 20 / DAYS:.2f} bamboo/day, {refineries * 70 / DAYS:.2f} wood/day, "
+          f"{hours:.2f} h/day including bench, milling and wood refining")
+
+
+def run(continuous_combat=False, relief=False):
     recipes = load_batch_recipes()
     inputs = load_batch_inputs(recipes)
 
     demand = PILLS.copy()
     if not continuous_combat:
         battle_rate = FIGHTERS / BATTLE_INTERVAL_DAYS
-        demand.update(Combat=(battle_rate, 10), Dispel=(battle_rate, 10), Purify=(0.1, 2), Capacity=(0.1, 2))
+        demand.update(Combat=(battle_rate, 10), Dispel=(battle_rate, 10), Purify=(PILLS["Purify"][0], 2), Capacity=(PILLS["Capacity"][0], 2))
     targets = {name: target for name, (_per_day, target) in demand.items()}
+    if relief:
+        # Five days of each B medicine before the first battle. A Dispel
+        # batch occupies B for about 2.25 days at the planned uptime.
+        for name in ("Recovery", "Gather"):
+            targets[name] = math.ceil(5 * demand[name][0])
     targets["Qi"] = 5
     stock = Counter(targets)
     used = Counter()
     produced = Counter()
     batches = Counter()
     started_batches = Counter()
-    fuel_units = 0
     stockouts = Counter()
     minimum = Counter(stock)
     demand_events = Counter()
@@ -177,18 +195,17 @@ def run(continuous_combat=False):
 
     def candidates(group):
         values = []
-        for name, (per_day, target) in demand.items():
+        for name, (per_day, _) in demand.items():
             if DEMAND_GROUP[name] != group:
                 continue
             spec = inputs[name]
             projected = stock[name] + active_by_name[name] * spec["yield"]
-            if projected < target:
+            if projected < targets[name]:
                 cover = stock[name] / per_day if per_day else float("inf")
                 values.append((cover, name))
         return values
 
     def dispatch():
-        nonlocal fuel_units
         # Dedicated Qi line: launch immediately and repeat on completion.
         if free_times["A"] <= now and not any(line == "A" for _, line, _ in active):
             duration = QI_PROGRESS / (LINE_RATE * REFINED_PROGRESS_PER_UNIT) * 24.0
@@ -198,7 +215,6 @@ def run(continuous_combat=False):
             free_times["A"] = finish
             line_progress["A"] += QI_PROGRESS
             started_batches["Qi"] += 1
-            fuel_units += math.ceil(QI_PROGRESS * 15.0 + 0.01)
             for material, amount in QI_X5_INGREDIENTS.items():
                 resource_totals[material] += QI_X5_PER_PILL * amount
 
@@ -207,6 +223,8 @@ def run(continuous_combat=False):
                 continue
             group = "B" if line == "B" else "CD"
             options = candidates(group)
+            if relief and line == "B" and not options:
+                options = [item for item in candidates("CD") if item[1] == "Dispel"]
             if not options:
                 continue
             _cover, name = min(options)
@@ -218,7 +236,6 @@ def run(continuous_combat=False):
             line_progress[line] += spec["progress"]
             started_batches[name] += 1
             # One x5 bench bill is one furnace batch: five preparations.
-            fuel_units += math.ceil(spec["progress"] * 15.0 + 0.01)
             for material, amount in spec["ingredients"].items():
                 resource_totals[material] += amount
             heapq.heappush(event_heap, (finish, "production", line, (name, spec["yield"])))
@@ -301,6 +318,8 @@ def run(continuous_combat=False):
     print("Scenario: 5 living MoeLotl + 1 zombie, 4 industrial furnaces, 4 pillars each, 80% uptime")
     profile = "historical continuous combat" if continuous_combat else f"one five-pawn battle every {BATTLE_INTERVAL_DAYS} days"
     print(f"Horizon: {DAYS:.0f} game days; {profile}")
+    if relief:
+        print("Relief plan: B starts with five days of stock and takes spare Dispel batches.")
     print(f"Demand progress: {demand_progress:.1f}; completed-batch progress: {completed_progress:.1f}; started-batch progress: {started_progress:.1f}")
     print(f"Four-furnace capacity: physical {physical_capacity:.1f}; 80%-uptime plan {planned_capacity:.1f}")
     print(f"Utilization of physical capacity: demand {demand_progress / physical_capacity:.1%}, started {started_progress / physical_capacity:.1%}")
@@ -321,10 +340,12 @@ def run(continuous_combat=False):
 
     ordinary_progress = sum(pill_demand_progress.values())
     print(f"\nDemand uses {ordinary_progress / (3 * LINE_RATE * DAYS):.1%} of the three ordinary furnaces' 80%-uptime budget.")
+    print("Demand by original assignment vs actual scheduled work:")
     for group, lines in (("B", ("B",)), ("CD", ("C", "D"))):
         progress = sum(pill_demand_progress[name] for name, assigned in DEMAND_GROUP.items() if assigned == group)
         capacity = len(lines) * LINE_RATE * DAYS
-        print(f"  {'/'.join(lines)} demand: {progress / capacity:.1%} of its budget")
+        scheduled = sum(line_progress[line] for line in lines)
+        print(f"  {'/'.join(lines)} demand: {progress / capacity:.1%} of its budget, started: {scheduled / capacity:.1%}")
 
     ordinary_work = sum(started_batches[name] * inputs[name]["work"] for name in PILLS)
     total_work = ordinary_work + direct_work + qi_work
@@ -336,10 +357,18 @@ def run(continuous_combat=False):
     print("\nBatch resources consumed (one x5 bill per ordinary furnace batch; x5 direct bills; native Qi baseline):")
     for material, amount in sorted(resource_totals.items()):
         print(f"{material:30} {amount:10.1f} total  {amount / DAYS:8.3f}/day")
-    print(f"\nRefined batch fuel incl. whole-unit headroom: {fuel_units} Chemfuel / {fuel_units / DAYS:.2f} per day")
+    print("\nDaily inputs for started batches, budgeting one extra fuel per batch:")
 
+    powder_def = "Axolotl_JadeEssencePowder"
+    powder = resource_totals[powder_def]
+    native_progress = started_batches["Qi"] * QI_PROGRESS
+    batch_count = sum(started_batches.values())
+    print_supply("All lines", started_progress, batch_count, powder, total_work)
+    print_supply("Expansion alone (no growth pills)", started_progress - native_progress,
+                 batch_count - started_batches["Qi"], powder - qi_bills * QI_X5_INGREDIENTS[powder_def],
+                 total_work - qi_work)
     print("\nRecurring demand covers the pills listed in the schedule and the three direct-work medicines.")
-    print("Limitations: deterministic batch/stock model; no pawns, hauling, maps, crops, trade, random outages, or fuel delivery. Upstream Jade Essence Powder milling is not modeled; the 80% uptime is an input.")
+    print("Limitations: deterministic batch/stock model; no pawns, hauling, maps, crops, trade, random outages, or fuel delivery. Upstream work is costed without scheduling; the 80% uptime is an input.")
     if stockouts:
         raise SystemExit("FAIL: stockouts occurred: " + ", ".join(f"{k}={v}" for k, v in sorted(stockouts.items())))
 
@@ -347,4 +376,6 @@ def run(continuous_combat=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--continuous-combat", action="store_true", help="Use the historical sustained battle-dose scenario.")
-    run(parser.parse_args().continuous_combat)
+    parser.add_argument("--relief", action="store_true", help="Stock five days of Recovery/Gather and let B help with Dispel.")
+    args = parser.parse_args()
+    run(args.continuous_combat, args.relief)

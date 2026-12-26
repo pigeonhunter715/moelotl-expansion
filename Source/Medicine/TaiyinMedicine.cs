@@ -243,7 +243,7 @@ namespace MoeLotlExpansion
         }
 
         public static float ScaleRepair(float amount, Pawn user) =>
-            Active(user) ? amount * 3f : amount;
+            Active(user) ? amount * 2f : amount;
 
         public static int RepairStoppingTicks(CompZombieBodyRepair comp) =>
             Active(comp.GetPawn) ? 600 : 1800;
@@ -263,8 +263,16 @@ namespace MoeLotlExpansion
         {
             base.PostTick();
             bool active = !TaiyinMedicine.Paused(pawn);
-            if (active && !wasActive) TaiyinMedicine.RemoveLingeringCompassEffects(pawn);
+            if (active == wasActive) return;
             wasActive = active;
+            // Native Recache only notices numeric changes. Switching the cap while
+            // malice is stationary also invalidates its cached combat multipliers.
+            if (pawn.health.hediffSet.GetFirstHediffOfDef(RMDefOf.RM_MalevolentExudation) is HediffMalevolent native)
+            {
+                native.cachedMalevolent = -1f;
+                native.Recache();
+            }
+            if (active) TaiyinMedicine.RemoveLingeringCompassEffects(pawn);
         }
     }
 }

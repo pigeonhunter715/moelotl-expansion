@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
+using MoeLotlExpansion.Core;
 using RigorMortis;
 using RimWorld;
 using Verse;
@@ -83,9 +84,40 @@ namespace MoeLotlExpansion
         }
     }
 
+    // Cap only the three inputs used to calculate native combat stats. The actual
+    // stockpile remains available to the UI, saves and all other zombie mechanics.
+    [HarmonyPatch(typeof(HediffMalevolent), nameof(HediffMalevolent.CurStage), MethodType.Getter)]
+    internal static class TaiyinMaliceStats
+    {
+        private static float StatMalice(CompYinAndMalevolent comp)
+        {
+            float value = comp.Malevolent;
+            return value > MedicineRules.TaiyinStatMaliceLimit && TaiyinMedicine.Active(comp.Zombie)
+                ? MedicineRules.TaiyinStatMaliceLimit : value;
+        }
+
+        private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            MethodInfo getter = AccessTools.PropertyGetter(typeof(CompYinAndMalevolent), nameof(CompYinAndMalevolent.Malevolent));
+            MethodInfo limited = AccessTools.Method(typeof(TaiyinMaliceStats), nameof(StatMalice));
+            int matches = 0;
+            foreach (var instruction in instructions)
+            {
+                if (instruction.Calls(getter))
+                {
+                    instruction.opcode = OpCodes.Call;
+                    instruction.operand = limited;
+                    matches++;
+                }
+                yield return instruction;
+            }
+            if (matches != 3) Log.Warning("[MoeLotlExpansion] Taiyin expected three malice stat reads, found " + matches);
+        }
+    }
+
     // RePair reads Props.repairAmountPerDay through exactly one ldfld. Scale that value before
     // the native severity/rate and per-part factors are applied, so all native repair paths
-    // (wounds, organs, limbs) receive the same x3 after the final stat calculation.
+    // (wounds, organs, limbs) receive the same x2 after the final stat calculation.
     [HarmonyPatch(typeof(CompZombieBodyRepair), "RePair")]
     internal static class TaiyinRepairAmount
     {
@@ -148,7 +180,7 @@ namespace MoeLotlExpansion
 
     // The comp overload is the single native choke point used by lightning, attacks and
     // artifacts. Direct setters used by the extension's purification and rescue still work.
-    // Positive gains are deliberately left to native scaling, including the new x2 factor.
+    // Positive gains are deliberately left to native scaling, including the x1.25 factor.
     [HarmonyPatch(typeof(RMUtility), nameof(RMUtility.ChangeMalevolent),
         new[] { typeof(CompYinAndMalevolent), typeof(float), typeof(bool) })]
     internal static class TaiyinMalevolentDrainImmunity

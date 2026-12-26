@@ -61,12 +61,12 @@
   <MX_MaliceStatus>Malice {0} / capacity {1} | control limit {2} | expected gain {3}</MX_MaliceStatus>
   <MX_Condition_MX_WarmingPill>Cold for 5s; absent effect or scheduled renewal.</MX_Condition_MX_WarmingPill>
   <MX_Condition_MX_CoolingPill>Heat for 5s; absent effect or scheduled renewal.</MX_Condition_MX_CoolingPill>
-  <MX_Condition_MX_RecoveryPill>Qi at most 30% with some qi missing.</MX_Condition_MX_RecoveryPill>
+  <MX_Condition_MX_RecoveryPill>Qi at most 30%, one in-game hour between doses.</MX_Condition_MX_RecoveryPill>
   <MX_Condition_MX_CombatPill>Actual hostile combat. No repeat doses during the 12h effect or 6h fatigue.</MX_Condition_MX_CombatPill>
   <MX_Condition_MX_DispelPill>A qi attack targeting a zombie.</MX_Condition_MX_DispelPill>
   <MX_Condition_MX_IndustryPill>Awake, undrafted, actually working or researching.</MX_Condition_MX_IndustryPill>
   <MX_Condition_MX_CapacityPill>Owned zombie; maintain mode schedules expiry renewal.</MX_Condition_MX_CapacityPill>
-  <MX_Condition_MX_PurifyPill>Owned zombie; dynamic limit at 80% of capacity.</MX_Condition_MX_PurifyPill>
+  <MX_Condition_MX_PurifyPill>Owned zombie; dynamic limit at 80% of capacity for 5 days.</MX_Condition_MX_PurifyPill>
   <MX_Condition_MX_GatherPill>Malice below 50%, gain at least 200; 6h cooldown.</MX_Condition_MX_GatherPill>
   <MX_Condition_MX_ReleasePill>Manual only; removes purify/pearl and disables their rules.</MX_Condition_MX_ReleasePill>
   <MX_Condition_MX_RescuePill>Owned berserk zombie; requires master and this rule enabled.</MX_Condition_MX_RescuePill>
@@ -75,4 +75,20 @@
   <MX_Condition_Axolotl_YakshaPearl>Owned non-berserk zombie; re-enable manually after rescue.</MX_Condition_Axolotl_YakshaPearl>
   <MX_PendantProtection>Qi shield capacity +{0} | External damage -{1}%</MX_PendantProtection>
   <MX_StoredMedicine>Medicine: {0}/60 doses, {1}/6 types.</MX_StoredMedicine>
+  <MX_BagCapacity>Stock  {0} / 60  ·  {1} / 6 types</MX_BagCapacity>
+  <MX_BagStockHeading>Stock / target</MX_BagStockHeading>
+  <MX_BagTitle>Medicine pouch</MX_BagTitle>
+  <MX_BagMissing>{0} doses to refill</MX_BagMissing>
+  <MX_BagEmpty>Slot {0}   ·   Choose medicine</MX_BagEmpty>
+  <MX_BagIdle>No active effect</MX_BagIdle>
+  <MX_BagStock>{0} in stock  ·  Target {1}</MX_BagStock>
+  <MX_BagSending>Delivering</MX_BagSending>
+  <MX_BagCooldown>Recovery · {0}</MX_BagCooldown>
+  <MX_BagChooseHint>Choose a medicine. The initial target is zero.</MX_BagChooseHint>
+  <MX_BagChange>Change</MX_BagChange>
+  <MX_BagTargetSum>Total target  {0} / 60</MX_BagTargetSum>
+  <MX_BagMasterOff>Auto use is off</MX_BagMasterOff>
+  <MX_BagCondition>Use conditions</MX_BagCondition>
+  <MX_BagCopied>Medicine policy copied.</MX_BagCopied>
+  <MX_BagConfirmUnload>Unload all {0} doses? This cancels pending delivery and keeps the current use and refill settings.</MX_BagConfirmUnload>
 </LanguageData>

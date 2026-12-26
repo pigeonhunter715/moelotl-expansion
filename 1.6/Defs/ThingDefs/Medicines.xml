@@ -3,7 +3,7 @@
   <ThingDef>
     <defName>MX_WarmingPill</defName>
     <label>暖脉丹</label>
-    <description>以桃木正气温养经脉的前期丹药。活体萌螈服用后最低舒适温度降低15℃，持续2天；不治疗失温或冻伤。重复使用只刷新时长。</description>
+    <description>以桃木正气温养经脉的前期丹药。活体萌螈服用后最低舒适温度降低10℃，持续2天；不治疗失温或冻伤。重复使用只刷新时长。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -20,7 +20,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.05</Mass>
-      <MarketValue>12</MarketValue>
+      <MarketValue>8</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>
@@ -51,7 +51,7 @@
   <ThingDef>
     <defName>MX_CoolingPill</defName>
     <label>清暑丹</label>
-    <description>以阴沉木调和暑热的前期丹药。活体萌螈服用后最高舒适温度提高15℃，持续2天；不治疗中暑、不增加煞气。重复使用只刷新时长。</description>
+    <description>以阴沉木调和暑热的前期丹药。活体萌螈服用后最高舒适温度提高10℃，持续2天；不治疗中暑、不增加煞气。重复使用只刷新时长。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -68,7 +68,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.05</Mass>
-      <MarketValue>12</MarketValue>
+      <MarketValue>8</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>
@@ -99,7 +99,7 @@
   <ThingDef>
     <defName>MX_IndustryPill</defName>
     <label>百工丹</label>
-    <description>温和提振专注的日常丹药。活体萌螈服用后全局工作速度×1.20，通用工作速度（含手工制作）与建造速度额外×1.15，研究速度额外×1.10（同条件研究综合×1.32），持续1天。无需开脉，不成瘾，重复使用只刷新时长。</description>
+    <description>温和提振专注的日常丹药。活体萌螈服用后全局工作速度×1.10，通用工作速度（含手工制作）、建造和研究速度各额外×1.05（综合×1.155），持续1天。无需开脉，不成瘾，重复使用只刷新时长。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -147,7 +147,7 @@
   <ThingDef>
     <defName>MX_RecoveryPill</defName>
     <label>回气丹</label>
-    <description>即时回复最大螈气的20%，每枚最多100点，按实际缺口结算。无冷却，可连续服用。服用者须有一级以上仍可运转的灵螈脉络。</description>
+    <description>即时回复最大螈气的20%，每枚最多100点，按实际缺口结算。服用后需间隔1游戏小时，玉佩与自服共用冷却。服用者须有一级以上仍可运转的灵螈脉络。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -164,7 +164,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.05</Mass>
-      <MarketValue>60</MarketValue>
+      <MarketValue>20</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>
@@ -187,7 +187,7 @@
       <li Class="Axolotl.CompProperties_PillStuffNeed">
         <StuffDef>MX_RecoveryPreparation</StuffDef>
         <StuffCount>5</StuffCount>
-        <RefineNeedCount>6</RefineNeedCount>
+        <RefineNeedCount>4</RefineNeedCount>
         <FinishGetCount>50</FinishGetCount>
       </li>
     </comps>
@@ -195,6 +195,9 @@
       <li Class="MoeLotlExpansion.MedicineExtension">
         <requiresMeridians>true</requiresMeridians>
         <restoresQi>true</restoresQi>
+        <effect>MX_RecoveryEffect</effect>
+        <durationTicks>2500</durationTicks>
+        <preventRefresh>true</preventRefresh>
       </li>
       <li Class="MoeLotlExpansion.AlchemyRecipeExtension">
         <researches>
@@ -209,7 +212,7 @@
   <ThingDef>
     <defName>MX_CombatPill</defName>
     <label>临战丹</label>
-    <description>持续12小时。近战伤害×1.20，移速×1.15，瞄准时间×0.85，承伤×0.90。疼痛休克阈值+15个百分点，精神崩溃临界值降低10个百分点，近战命中和射击精度各+4点。随后6小时工作速度×0.90。药效和疲劳期间禁用。服用者须有一级以上仍可运转的灵螈脉络。</description>
+    <description>持续12小时。近战伤害×1.15，移速×1.10，瞄准时间×0.90，承伤×0.95。疼痛休克阈值+8个百分点，精神崩溃临界值降低5个百分点，近战命中和射击精度各+2点。随后6小时工作速度×0.90。药效和疲劳期间禁用。服用者须有一级以上仍可运转的灵螈脉络。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -226,7 +229,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.05</Mass>
-      <MarketValue>100</MarketValue>
+      <MarketValue>48</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>
@@ -273,7 +276,7 @@
   <ThingDef>
     <defName>MX_CapacityPill</defName>
     <label>纳煞丹</label>
-    <description>煞气稳定容量×1.50，持续10天。当前煞气不变。到期前24小时及1小时提示；到期容量下降可能导致超限。</description>
+    <description>煞气稳定容量×1.25，持续10天。当前煞气不变。到期前24小时及1小时提示；到期容量下降可能导致超限。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -290,7 +293,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.05</Mass>
-      <MarketValue>200</MarketValue>
+      <MarketValue>600</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>
@@ -316,7 +319,7 @@
       <li Class="Axolotl.CompProperties_PillStuffNeed">
         <StuffDef>MX_CapacityPreparation</StuffDef>
         <StuffCount>5</StuffCount>
-        <RefineNeedCount>40</RefineNeedCount>
+        <RefineNeedCount>30</RefineNeedCount>
         <FinishGetCount>3</FinishGetCount>
       </li>
     </comps>
@@ -341,7 +344,7 @@
   <ThingDef>
     <defName>MX_PurifyPill</defName>
     <label>涤煞丹</label>
-    <description>持续10天，将当前煞气硬封顶至实时稳定容量的80%。低于上限不补煞。容量低于375时暂时抑制夜叉珍珠300下限，保留珍珠增长系数和剩余时长；不直接解除狂暴。</description>
+    <description>持续5天，将当前煞气硬封顶至实时稳定容量的80%。低于上限不补煞。容量低于375时暂时抑制夜叉珍珠300下限，保留珍珠增长系数和剩余时长；不直接解除狂暴。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -358,7 +361,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.05</Mass>
-      <MarketValue>140</MarketValue>
+      <MarketValue>450</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>
@@ -384,7 +387,7 @@
       <li Class="Axolotl.CompProperties_PillStuffNeed">
         <StuffDef>MX_PurifyPreparation</StuffDef>
         <StuffCount>5</StuffCount>
-        <RefineNeedCount>32</RefineNeedCount>
+        <RefineNeedCount>24</RefineNeedCount>
         <FinishGetCount>3</FinishGetCount>
       </li>
     </comps>
@@ -392,7 +395,7 @@
       <li Class="MoeLotlExpansion.MedicineExtension">
         <zombieMedicine>Purify</zombieMedicine>
         <effect>MX_PurifyEffect</effect>
-        <durationTicks>600000</durationTicks>
+        <durationTicks>300000</durationTicks>
       </li>
       <li Class="MoeLotlExpansion.AlchemyRecipeExtension">
         <researches>
@@ -426,7 +429,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.05</Mass>
-      <MarketValue>70</MarketValue>
+      <MarketValue>20</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>
@@ -494,7 +497,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.05</Mass>
-      <MarketValue>40</MarketValue>
+      <MarketValue>25</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>
@@ -544,7 +547,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.05</Mass>
-      <MarketValue>180</MarketValue>
+      <MarketValue>130</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>
@@ -610,7 +613,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.05</Mass>
-      <MarketValue>100</MarketValue>
+      <MarketValue>44</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>

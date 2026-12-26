@@ -45,6 +45,7 @@ namespace MoeLotlExpansionTests
         private MedicinePendant pendant;
         private bool busy;
         private float captureAt;
+        private int panelStep;
         public SmokeGame(Game game) { }
         private static ThingDef Def(string name) => DefDatabase<ThingDef>.GetNamed(name);
         private static Thing Pill(string key, int count = 2)
@@ -74,7 +75,38 @@ namespace MoeLotlExpansionTests
                     stage = 8; captureAt = Time.realtimeSinceStartup + 2;
                 }
                 else if (stage == 8 && Time.realtimeSinceStartup >= captureAt)
-                { stage = 9; SmokeLog.Write("COMPLETE checks=" + SmokeLog.Checks); Application.Quit(); }
+                {
+                    // Separate frames so CaptureScreenshot has completed before replacing the window.
+                    if (panelStep == 0 || panelStep == 2)
+                    {
+                        var dialog = Find.WindowStack.WindowOfType<Dialog_MedicinePendant>();
+                        SmokeLog.Check(dialog != null, panelStep == 0 ? "stocked pendant opens" : "zombie pendant opens");
+                        dialog.Close(false);
+                        var next = new Dialog_MedicinePendant(MedicinePendant.Active(zombie));
+                        Find.WindowStack.Add(next);
+                        if (panelStep == 2) AccessTools.Method(typeof(Dialog_MedicinePendant), "Select").Invoke(next, new object[] { 5 });
+                    }
+                    else if (panelStep == 1 || panelStep == 3)
+                        ScreenCapture.CaptureScreenshot(Path.Combine(GenFilePaths.SaveDataFolderPath,
+                            panelStep == 1 ? "pendant-zombie.png" : "pendant-catalog.png"));
+                    else
+                    {
+                        var dialog = Find.WindowStack.WindowOfType<Dialog_MedicinePendant>();
+                        var policy = PendantManager.Instance.For(zombie);
+                        var pill = Def("MX_ReleasePill");
+                        var changeSlot = AccessTools.Method(typeof(Dialog_MedicinePendant), "Replace");
+                        int stock = MedicinePendant.Active(zombie).Total;
+                        changeSlot.Invoke(dialog, new object[] { pill, policy });
+                        SmokeLog.Check(policy.selectedSlots.Contains(pill) && policy.For(pill).target == 0 &&
+                            policy.For(pill).mode == AutoMedicineMode.Off, "choosing a manual medicine leaves automation off");
+                        changeSlot.Invoke(dialog, new object[] { null, policy });
+                        SmokeLog.Check(!policy.selectedSlots.Contains(pill) && MedicinePendant.Active(zombie).Total == stock,
+                            "clearing empty slot preserves physical stock");
+                        stage = 9; SmokeLog.Write("COMPLETE checks=" + SmokeLog.Checks); Application.Quit();
+                    }
+                    panelStep++;
+                    captureAt = Time.realtimeSinceStartup + 1.5f;
+                }
             }
             catch (Exception error) { stage = 9; SmokeLog.Write("FAIL " + error); Application.Quit(); }
             finally { busy = false; }
@@ -82,6 +114,7 @@ namespace MoeLotlExpansionTests
         private void RunInitial()
         {
             SmokeLog.Write("MAP_READY");
+            SmokeLog.Write("PANEL_LANGUAGE " + LanguageDatabase.activeLanguage.folderName + " " + "MX_BagTitle".Translate());
             Map map = Find.CurrentMap;
             living = PawnGenerator.GeneratePawn(DefDatabase<PawnKindDef>.GetNamed("AxolotlCombatant_Physics"), Faction.OfPlayer);
             GenSpawn.Spawn(living, CellFinder.RandomClosewalkCellNear(map.Center, map, 8), map);
@@ -96,15 +129,19 @@ namespace MoeLotlExpansionTests
             float laborBefore = living.GetStatValue(labor);
             float constructionBefore = living.GetStatValue(construction);
             Dose("Warming", living); Dose("Cooling", living); Dose("Industry", living);
-            SmokeLog.Near(living.GetStatValue(StatDefOf.ComfyTemperatureMin, true, 0), cold - 15, "warming stat");
-            SmokeLog.Near(living.GetStatValue(StatDefOf.ComfyTemperatureMax, true, 0), hot + 15, "cooling stat");
-            SmokeLog.Near(living.GetStatValue(labor), laborBefore * 1.2f * 1.15f, "industry improves crafting speed");
-            SmokeLog.Near(living.GetStatValue(construction), constructionBefore * 1.2f * 1.15f, "industry improves construction speed");
+            SmokeLog.Near(living.GetStatValue(StatDefOf.ComfyTemperatureMin, true, 0), cold - 10, "warming stat");
+            SmokeLog.Near(living.GetStatValue(StatDefOf.ComfyTemperatureMax, true, 0), hot + 10, "cooling stat");
+            SmokeLog.Near(living.GetStatValue(labor), laborBefore * 1.1f * 1.05f, "industry improves crafting speed");
+            SmokeLog.Near(living.GetStatValue(construction), constructionBefore * 1.1f * 1.05f, "industry improves construction speed");
             qi.Energy = 0;
             float gain = Math.Min(qi.EnergyMax * 0.2f, 100f);
             Dose("Recovery", living); SmokeLog.Near(qi.Energy, gain, "real energy recovery");
-            Dose("Recovery", living); SmokeLog.Near(qi.Energy, gain * 2f, "recovery can be taken twice in the same tick");
-            SmokeLog.Check(!living.health.hediffSet.HasHediff(DefDatabase<HediffDef>.GetNamed("MX_RecoveryEffect")), "recovery creates no cooldown status");
+            Thing blocked = Pill("Recovery");
+            SmokeLog.Check(!MedicineService.TryUse(blocked, living).Accepted && blocked.stackCount == 2,
+                "repeat recovery blocked without consuming stock");
+            SmokeLog.Check(!MedicineCatalog.CanUse(blocked, living).Accepted &&
+                PendantManager.EffectRemaining(living, blocked.def) == 2500, "pendant shares one-hour recovery cooldown");
+            SmokeLog.Near(qi.Energy, gain, "blocked recovery grants no qi");
             qi.Energy = qi.EnergyMax;
             SmokeLog.Check(!MedicineService.CanUse(Pill("Recovery"), living).Accepted, "full qi rejects another pill");
             Dose("Combat", living); Dose("Dispel", living);
@@ -117,8 +154,10 @@ namespace MoeLotlExpansionTests
             SmokeLog.Check(zombie.IsZombie(out _), "zombie generated");
             var malice = zombie.TryGetComp<CompYinAndMalevolent>();
             float capacity = malice.MalevolentCapacity;
-            Dose("Capacity", zombie); SmokeLog.Near(malice.MalevolentCapacity, capacity * 1.5f, "capacity is dynamic");
+            Dose("Capacity", zombie); SmokeLog.Near(malice.MalevolentCapacity, capacity * 1.25f, "capacity is dynamic");
             Dose("Purify", zombie); malice.Malevolent = 99999;
+            SmokeLog.Near(malice.Malevolent, capacity, "capacity and purify together cap at unmedicated capacity");
+            SmokeLog.Check(PendantManager.EffectRemaining(zombie, Def("MX_PurifyPill")) == 300000, "purify lasts five days");
             SmokeLog.Near(malice.Malevolent, malice.MalevolentCapacity * 0.8f, "purify clamps writes to eighty percent");
             zombie.health.AddHediff(RMDefOf.RM_HediffYakshaPearl);
             float before = malice.Malevolent; Dose("Release", zombie);
@@ -244,14 +283,39 @@ namespace MoeLotlExpansionTests
                 "qualified Taiyin dose transforms and is consumed");
             SmokeLog.Check(taiyinEffect.LabelColor == new Color(1f, 0.84f, 0.30f), "Taiyin health label uses gold");
             SmokeLog.Check(!comp.Danger && comp.Malevolent == excess, "Taiyin prevents overcapacity berserk and preserves actual malice");
-            SmokeLog.Near(comp.MalevolentFactor, nativeGrowth * 2f, "Taiyin doubles native malice growth");
+            SmokeLog.Near(comp.MalevolentFactor, nativeGrowth * 1.25f, "Taiyin adds a quarter to native malice growth");
             taiyin.ChangeMalevolent(-20f);
             RMUtility.StruckByLightning(taiyin);
             SmokeLog.Near(comp.Malevolent, excess, "native dispel and lightning cannot drain Taiyin malice");
             SmokeLog.Check(taiyin.story.traits.HasTrait(DefDatabase<TraitDef>.GetNamed("Beauty"), 2) &&
                 taiyin.story.traits.allTraits.Any(trait => trait.def.defName == "PerfectMemory" || trait.def.defName == "MX_PerfectMemory"),
                 "Taiyin grants beautiful and perfect memory traits");
+            var native = (HediffMalevolent)taiyin.health.hediffSet.GetFirstHediffOfDef(RMDefOf.RM_MalevolentExudation);
+            foreach (float actual in new[] { 1000f, 3000f, 12000f })
+            {
+                comp.Malevolent = actual;
+                native.Recache();
+                var stats = native.CurStage.statFactors;
+                float capped = Math.Min(actual, 3000f);
+                SmokeLog.Near(stats.Single(x => x.stat.defName == "MeleeDamageFactor").value,
+                    1f + (float)Math.Log(1f + capped / 1000f, 2), "Taiyin native melee scaling at " + actual);
+                SmokeLog.Near(stats.Single(x => x.stat.defName == "IncomingDamageFactor").value,
+                    (float)Math.Exp(-0.0011513f * capped), "Taiyin native damage taken at " + actual);
+                SmokeLog.Near(stats.Single(x => x.stat.defName == "MoveSpeed").value,
+                    1f + (float)Math.Log(1f + capped / 2000f, 2), "Taiyin native movement at " + actual);
+                SmokeLog.Near(comp.Malevolent, actual, "Taiyin actual malice retained");
+            }
             VerifyTaiyinCompassAndArmor(map, human);
+            taiyinEffect.PostTick();
+            Trait kind = taiyin.story.traits.GetTrait(TraitDefOf.Kind);
+            taiyin.story.traits.RemoveTrait(kind);
+            taiyinEffect.PostTick();
+            SmokeLog.Check(native.CurStage.statFactors.Single(x => x.stat.defName == "MeleeDamageFactor").value > 4f,
+                "paused Taiyin releases stat cap without changing malice");
+            taiyin.story.traits.GainTrait(kind);
+            taiyinEffect.PostTick();
+            SmokeLog.Near(native.CurStage.statFactors.Single(x => x.stat.defName == "MeleeDamageFactor").value, 3f,
+                "resuming Taiyin reinstates stat cap at unchanged malice");
 
             var bodyRepair = taiyin.health.hediffSet.GetFirstHediffOfDef(DefDatabase<HediffDef>.GetNamed("RM_Axolotl_BodyRepair"));
             var repair = bodyRepair.TryGetComp<CompZombieBodyRepair>();
@@ -259,9 +323,9 @@ namespace MoeLotlExpansionTests
             injury.Severity = 10f;
             taiyin.health.AddHediff(injury);
             repair.RePair(taiyin, out bool healed);
-            float amount = 3f * repair.Props.repairAmountPerDay * bodyRepair.Severity * repair.Props.repairTick / GenDate.TicksPerDay;
+            float amount = 2f * repair.Props.repairAmountPerDay * bodyRepair.Severity * repair.Props.repairTick / GenDate.TicksPerDay;
             SmokeLog.Check(healed, "native body repair reports successful healing");
-            SmokeLog.Near(injury.Severity, 10f - amount, "Taiyin triples native wound repair");
+            SmokeLog.Near(injury.Severity, 10f - amount, "Taiyin doubles native wound repair");
         }
 
         private void VerifyTaiyinCompassAndArmor(Map map, Pawn target)
@@ -319,17 +383,17 @@ namespace MoeLotlExpansionTests
             SmokeLog.Check(quality != null, "pendant has quality comp");
             quality.SetQuality(QualityCategory.Normal, null);
             living.apparel.Wear(target);
-            SmokeLog.Check(qi.ShieldMax == baselineShield + 16, "normal pendant adds sixteen native shield");
+            SmokeLog.Check(qi.ShieldMax == baselineShield + 8, "normal pendant adds eight native shield");
             var normalCut = new DamageInfo(DamageDefOf.Cut, 100f, armorPenetration: 999f);
             living.PreApplyDamage(ref normalCut, out bool normalAbsorbed);
             SmokeLog.Check(!normalAbsorbed, "normal pendant leaves melee cut unabsorbed");
-            SmokeLog.Near(normalCut.Amount, baselineAmount * 0.93f, "normal pendant reduces leftover cut by seven percent");
+            SmokeLog.Near(normalCut.Amount, baselineAmount * 0.97f, "normal pendant reduces leftover cut by three percent");
             quality.SetQuality(QualityCategory.Legendary, null);
-            SmokeLog.Check(qi.ShieldMax == baselineShield + 32, "legendary pendant adds thirty-two native shield");
+            SmokeLog.Check(qi.ShieldMax == baselineShield + 16, "legendary pendant adds sixteen native shield");
             var legendaryCut = new DamageInfo(DamageDefOf.Cut, 100f, armorPenetration: 999f);
             living.PreApplyDamage(ref legendaryCut, out bool legendaryAbsorbed);
             SmokeLog.Check(!legendaryAbsorbed, "legendary pendant leaves melee cut unabsorbed");
-            SmokeLog.Near(legendaryCut.Amount, baselineAmount * 0.85f, "legendary pendant reduces leftover cut by fifteen percent");
+            SmokeLog.Near(legendaryCut.Amount, baselineAmount * 0.93f, "legendary pendant reduces leftover cut by seven percent");
             qi.Shield = qi.ShieldMax;
             float chargedShield = qi.Shield;
             var bullet = new DamageInfo(DamageDefOf.Bullet, 20f);
@@ -337,7 +401,7 @@ namespace MoeLotlExpansionTests
             SmokeLog.Check(bulletAbsorbed && qi.Shield < chargedShield, "native qi shield absorbs a bullet and spends its charge");
             qi.Shield = 0f;
             quality.SetQuality(QualityCategory.Normal, null);
-            SmokeLog.Check(qi.ShieldMax == baselineShield + 16, "normal quality restores sixteen native shield");
+            SmokeLog.Check(qi.ShieldMax == baselineShield + 8, "normal quality restores eight native shield");
         }
         private void VerifyDispelAcrossFourTargets(Map map)
         {
@@ -372,6 +436,8 @@ namespace MoeLotlExpansionTests
         private void VerifyReload()
         {
             SmokeLog.Check(living != null && zombie != null && pendant != null && MedicinePendant.Active(living) == pendant, "pawn and apparel references restored");
+            int recoveryRemaining = PendantManager.EffectRemaining(living, Def("MX_RecoveryPill"));
+            SmokeLog.Check(recoveryRemaining > 0 && recoveryRemaining <= 2500, "recovery timer survives save and reload");
             SmokeLog.Check(pendant.Total == savedCount, "physical contents survive reload");
             var reloadedQuality = pendant.GetComp<CompQuality>();
             SmokeLog.Check(reloadedQuality != null && reloadedQuality.Quality == QualityCategory.Awful, "explicit awful quality survives reload");

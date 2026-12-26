@@ -113,7 +113,7 @@
     <label>批量捣制百工丹 ×15</label>
     <description>在捣药台批量研磨、调和并直接制成百工丹 ×15，无需丹炉。原料消耗为单次配制的5倍。</description>
     <jobString>正在批量捣制百工丹。</jobString>
-    <workAmount>19200</workAmount>
+    <workAmount>16000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>
     <skillRequirements>
@@ -167,7 +167,7 @@
     <label>批量配制回气丹剂 ×5</label>
     <description>在捣药台批量配制回气丹剂 ×5。丹炉每批投入回气丹剂 ×5，炼成回气丹 ×50。</description>
     <jobString>正在批量配制回气丹剂。</jobString>
-    <workAmount>9600</workAmount>
+    <workAmount>8000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>
     <skillRequirements>

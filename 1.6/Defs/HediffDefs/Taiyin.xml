@@ -4,7 +4,7 @@
     <defName>MX_TaiyinEffect</defName>
     <label>太阴仙体</label>
     <defaultLabelColor>(1, 0.84, 0.30)</defaultLabelColor>
-    <description>飞僵服下太阴丹后蜕成的仙体。承伤×0.50，自愈速度×3.00，倒地后的再生停顿由30秒缩短为10秒，近战伤害×1.50，近战冷却×0.50，移动速度×1.35，意识+100个百分点，饥饿速率×0.50，并获得沉鱼落雁与博闻强识。煞气增长×2.00，免疫雷击、攻击及法器造成的散煞。自身攻击无视护甲。五行罗盘的束缚、灼烧、致盲、水阵反击和处决均对仙体无效。失去苏醒、善良或飞僵身份，或死亡时，药效暂停。蜕变后无需复核击杀数。</description>
+    <description>飞僵服下太阴丹后蜕成的仙体。承伤×0.80，自愈速度×2.00，倒地后的再生停顿由30秒缩短为10秒，近战伤害×1.20，近战冷却×0.80，移动速度×1.15，意识+25个百分点，饥饿速率×0.50，并获得沉鱼落雁与博闻强识。煞气增长×1.25，超容不狂暴。煞气对近战伤害、承伤和移速的加成最多按3000点计算，实际煞气保留。免疫雷击、攻击及法器造成的散煞。自身攻击无视护甲。五行罗盘的束缚、灼烧、致盲、水阵反击和处决均对仙体无效。失去苏醒、善良或飞僵身份，或死亡时，药效暂停。蜕变后无需复核击杀数。</description>
     <hediffClass>MoeLotlExpansion.Hediff_Taiyin</hediffClass>
     <isBad>false</isBad>
     <everCurableByItem>false</everCurableByItem>
@@ -13,16 +13,16 @@
     <stages>
       <li>
         <statFactors>
-          <IncomingDamageFactor>0.5</IncomingDamageFactor>
-          <MeleeDamageFactor>1.5</MeleeDamageFactor>
-          <MeleeCooldownFactor>0.5</MeleeCooldownFactor>
-          <MoveSpeed>1.35</MoveSpeed>
-          <RM_MalevolentFactor>2.0</RM_MalevolentFactor>
+          <IncomingDamageFactor>0.8</IncomingDamageFactor>
+          <MeleeDamageFactor>1.2</MeleeDamageFactor>
+          <MeleeCooldownFactor>0.8</MeleeCooldownFactor>
+          <MoveSpeed>1.15</MoveSpeed>
+          <RM_MalevolentFactor>1.25</RM_MalevolentFactor>
         </statFactors>
         <capMods>
           <li>
             <capacity>Consciousness</capacity>
-            <offset>1</offset>
+            <offset>0.25</offset>
           </li>
         </capMods>
       </li>

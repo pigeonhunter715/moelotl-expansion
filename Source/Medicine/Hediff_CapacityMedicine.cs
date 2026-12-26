@@ -1,3 +1,4 @@
+using MoeLotlExpansion.Core;
 using RigorMortis;
 using RimWorld;
 using Verse;
@@ -19,7 +20,7 @@ namespace MoeLotlExpansion
         {
             var comp = pawn.TryGetComp<CompYinAndMalevolent>();
             if (comp == null) return;
-            float restored = comp.MalevolentCapacity / 1.5f;
+            float restored = comp.MalevolentCapacity / MedicineRules.CapacityMultiplier;
             string risk = ZombieMedicineService.Active(pawn, MXDefOf.MX_PurifyEffect) ? "MX_CapacityPurifyRisk" :
                 comp.Malevolent > restored ? "MX_CapacityDangerRisk" : "MX_CapacityNormalRisk";
             Messages.Message("MX_CapacityExpiring".Translate(pawn.LabelShort, (RemainingTicks / 2500f).ToString("0.0"), risk.Translate()),

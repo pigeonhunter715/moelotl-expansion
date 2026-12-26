@@ -113,7 +113,7 @@
     <label>捣制百工丹 ×3</label>
     <description>在捣药台研磨、调和并直接制成百工丹 ×3，无需丹炉。</description>
     <jobString>正在捣制百工丹。</jobString>
-    <workAmount>4800</workAmount>
+    <workAmount>4000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>
     <skillRequirements>
@@ -167,7 +167,7 @@
     <label>配制回气丹剂 ×1</label>
     <description>在捣药台配制回气丹剂 ×1。丹炉每批投入回气丹剂 ×5，炼成回气丹 ×50。</description>
     <jobString>正在配制回气丹剂。</jobString>
-    <workAmount>2400</workAmount>
+    <workAmount>2000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>
     <skillRequirements>

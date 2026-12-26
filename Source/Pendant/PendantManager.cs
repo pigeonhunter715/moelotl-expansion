@@ -102,8 +102,8 @@ namespace MoeLotlExpansion
             Pawn pawn = policy.pawn; int now = Find.TickManager.TicksGame;
             if (!pawn.Spawned) { policy.coldSince = policy.hotSince = -1; return; }
             bool warming = HasEffect(pawn, "MX_WarmingEffect"), cooling = HasEffect(pawn, "MX_CoolingEffect");
-            float min = pawn.GetStatValue(StatDefOf.ComfyTemperatureMin) + (warming ? 15 : 0);
-            float max = pawn.GetStatValue(StatDefOf.ComfyTemperatureMax) - (cooling ? 15 : 0);
+            float min = pawn.GetStatValue(StatDefOf.ComfyTemperatureMin) + (warming ? 10 : 0);
+            float max = pawn.GetStatValue(StatDefOf.ComfyTemperatureMax) - (cooling ? 10 : 0);
             policy.coldSince = pawn.AmbientTemperature <= min + 2 ? (policy.coldSince < 0 ? now : policy.coldSince) : -1;
             policy.hotSince = pawn.AmbientTemperature >= max - 2 ? (policy.hotSince < 0 ? now : policy.hotSince) : -1;
         }

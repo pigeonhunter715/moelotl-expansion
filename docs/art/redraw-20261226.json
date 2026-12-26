@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-26",
+  "tool": "OpenAI image_gen",
+  "sources": [
+    {
+      "name": "atlas",
+      "prompt": "Draw one production game sprite atlas for a Chinese cultivation colony sim mod. TRANSPARENT PNG. Wide 4:3 aspect, highest resolution. Exactly FOUR columns by THREE rows, 12 evenly spaced sprite cells. Invisible regular square grid. NO labels, letters, page, frame, drop shadow or background. True transparent pixels in empty space. Each cell contains ONE ORIGINAL small perfectly round medicine pill resting on a SINGLE thin unfolded flat square gray-beige paper seen at a low angle, looking like a wide shallow diamond. Show every paper corner and margin with complete uninterrupted black outline, no cell touches any other. Every sprite is centered in its cell with generous air above and below. The combined paper and pill fills 87% of cell width and 56% of cell height. All 12 must be the SAME scale and camera.\nArt direction: images 1 & 2 are visual style references only. Design new art, original drawings, shapes, motifs and creases. Hand-drawn 2D inventory sticker art. Very simple, clean, bold slightly uneven pure BLACK outside outlines, round tips, medium line weight about 4% of pill diameter. A large white oval specular streak high on the RIGHT of each sphere and a smaller white dot. Simple smooth light milk-ivory at the top to warm grey shadow at the lower edge, all pills are IVORY except the last. Low flat grey contact shadow contained on the paper and 2-3 simple angular folds shaded on it. Each paper is a single unmarked flat thin rhombus sheet almost twice as wide as its pill. NO dishes, no cushion, folds standing up, no stacked paper, no thick lower edge. No photorealism, no 3D rendering, no glow, no texture grain, no sparkles.\nImage 3 is the OLD mod's contact sheet for the per-slot motif concept only. Redraw all on model. IGNORE ALL TEXT. **REPLACE its bottom right pendant with one plain black pill on paper**. Motifs should be elegant colored mineral brush veins fluidly curving around the enamel surface, a few tapering strokes like Chinese ornament, bold enough to see at game size. Avoid flat logo icons, no borders or black ink around the colored motifs. Keep at least 75% of each ball ivory, no gilding, saturation on motifs only. Use this exact order, one unique design per slot:\nRow 1 left to right: (1) vermilion flowing three-tongue flame; (2) three indigo ocean ripples; (3) ochre gold interwoven endless knot; (4) jade-green horizontally trailing auspicious cloud scroll.\nRow 2 left to right: (5) three reddish brown downward tapering tiger stripes, no face; (6) blue teal upright straight sword mark tip upwards with short crossguard and two tiny curls; (7) violet outline of a single round-bellied narrow-neck vase; (8) deep blue circular geometric Chinese key-fret meander ring.\nRow 3 left to right: (9) three plum-purple curling comma whorls in a pinwheel; (10) classic teal and ivory yin-yang symbol with correct two dots; (11) dusty pink three-petal lotus; (12) a jet black sphere with charcoal highlight shading and a restrained grey reflected light, absolutely no pattern or mark on this one. Each of the 12 has its own flat diamond paper. Four across, three down.",
+      "inputs": [
+        "MoeLotl Race · Axolotl_LotlqiPellet (style)",
+        "Rigor Mortis · YakshaPearl (style)",
+        "v0.2.2 docs/art/art-preview.png (motifs)"
+      ],
+      "sha256": "c2ca8b5e1fbe3ae611690ee69457977723b9f00a00ea826846e479d20dd86ab9"
+    },
+    {
+      "name": "pendant",
+      "prompt": "Create one beautiful original hand-drawn 2D Chinese medicine jade pendant inventory sprite, cell-shaded colony sim item. Square PNG, true transparent background, one object dead center. Image 1 is the previous mod version of this pendant. Redesign this item retaining its silhouette, the three bamboo branches, two small cloud scrolls, single red hanging loop and short red tassel. Image 2 is an example of the desired line weight, hand-drawn simple cel shading and muted palette only. Match this art direction, draw an original pendant, NO bell. Image 3 shows the sibling sprites of this new collection for consistency. No pill, no paper base.\nFront view perfectly upright. A pale celadon jade plaque (the plaque alone occupies ~47 percent canvas width and 54 percent canvas height) with softly rounded shoulders, gently flaring lower sides and round corners, a small integrated jade lug with a real hole above and a single sturdy dark crimson loop threaded through it, a tiny brass bead at bottom attaching one short neat dark red silk tassel. The whole pendant including loop and tassel should occupy 88% of image height. Clean moderately heavy continuous pure black hand drawn contour, including around the red cord and tassel so that the object pops on a grey background. A narrow, plain muted gold rim inset just inside the thick dark contour of the jade. Rich cool teal jade shading darker at bottom left, small white shine at upper right. The face is broad with ample breathing room, a restrained pale green raised design of THREE unequal jointed bamboo stems angling from lower left towards upper right with just a few pointed leaves. Add two tiny simple pale green single cloud curls in the negative space. Clearly readable at 48px. Chinese folk handicraft. Simple large shapes, clean 2D outlines, only a couple of flat shading steps, hand inked, deliberately minimal line economy. No gold filigree, no frame, no aura, no ground shadow, no lettering, no tiny details, no photorealism or rendered 3D, no background or checkerboard.",
+      "inputs": [
+        "v0.2.2 MX_MedicinePendant.png (design)",
+        "Rigor Mortis · SoulChanterBell (style)",
+        "new atlas (style)"
+      ],
+      "sha256": "f0739ded111a64e424ccd67423a4cf7892c03fed26acca30344387a86d3474a1"
+    }
+  ],
+  "output": "512x512 RGBA PNG",
+  "order": "Zero-based row-major, atlas 4 columns by 3 rows. Pendant separate.",
+  "textures": [
+    {
+      "name": "MX_WarmingPill",
+      "label": "暖脉丹",
+      "version": 3,
+      "source": "atlas",
+      "cell": 0,
+      "final_sha256": "ad2aa971410d54eb752a44975d3894200eaa14078b0e4705e0a1ef884c4a8553"
+    },
+    {
+      "name": "MX_CoolingPill",
+      "label": "清暑丹",
+      "version": 3,
+      "source": "atlas",
+      "cell": 1,
+      "final_sha256": "50c2075060468986dd0309966ad7c130abdcc5eed7731e4917620954d63c3090"
+    },
+    {
+      "name": "MX_IndustryPill",
+      "label": "百工丹",
+      "version": 3,
+      "source": "atlas",
+      "cell": 2,
+      "final_sha256": "0906237bac04f6dd451beee30c689766a45746c49e534b022343622740f8a003"
+    },
+    {
+      "name": "MX_RecoveryPill",
+      "label": "回气丹",
+      "version": 3,
+      "source": "atlas",
+      "cell": 3,
+      "final_sha256": "ad07d09de22c9cfcbd8e8a62a5fd0b4dbdf34f8676c8c77a74b1639daaa6ee57"
+    },
+    {
+      "name": "MX_CombatPill",
+      "label": "临战丹",
+      "version": 3,
+      "source": "atlas",
+      "cell": 4,
+      "final_sha256": "3b8926c740c2c4e19ecb81c1aa8deb7f7d6edbd6c9de3fb83e066b9fd98f8cbf"
+    },
+    {
+      "name": "MX_DispelPill",
+      "label": "镇煞丹",
+      "version": 3,
+      "source": "atlas",
+      "cell": 5,
+      "final_sha256": "429873cba00f349e2b1c3fa3138aa1498b034036a4403cad991695f7b1761e4c"
+    },
+    {
+      "name": "MX_CapacityPill",
+      "label": "纳煞丹",
+      "version": 3,
+      "source": "atlas",
+      "cell": 6,
+      "final_sha256": "f30b1f1242db6711794806ae4cae2f4e77cfda3d73cdfb1765e53988096e3036"
+    },
+    {
+      "name": "MX_PurifyPill",
+      "label": "涤煞丹",
+      "version": 3,
+      "source": "atlas",
+      "cell": 7,
+      "final_sha256": "06972f59ae68919853f9b37325a2dcd48e4745f9ede977aabc0cd93377d973ef"
+    },
+    {
+      "name": "MX_GatherPill",
+      "label": "聚煞丹",
+      "version": 3,
+      "source": "atlas",
+      "cell": 8,
+      "final_sha256": "e7de1b38c466b3b2d0e94eaa6e9dcbc68ca572c47208533d759bdc5c2724f710"
+    },
+    {
+      "name": "MX_ReleasePill",
+      "label": "归真丹",
+      "version": 3,
+      "source": "atlas",
+      "cell": 9,
+      "final_sha256": "1890191953f329a36ae0245ac77dbeaddcf740afd53bce4d99c85b6729bc3d2c"
+    },
+    {
+      "name": "MX_RescuePill",
+      "label": "安魂丹",
+      "version": 3,
+      "source": "atlas",
+      "cell": 10,
+      "final_sha256": "01a77e9a64cbe74ffd0aebbff0aab71a0166ad763c59e3e3c808d6b3e9e9778b"
+    },
+    {
+      "name": "MX_TaiyinPill",
+      "label": "太阴丹",
+      "version": 3,
+      "source": "atlas",
+      "cell": 11,
+      "final_sha256": "e20713572061a329b3b5cb3be11a7ac7d9f67d0a77f54c6de03317642ed0d539"
+    },
+    {
+      "name": "MX_MedicinePendant",
+      "label": "药渡玉佩",
+      "version": 7,
+      "source": "pendant",
+      "cell": 0,
+      "final_sha256": "9de06d2e3ffe3693ade0c202c1b150907580d337c1ac98280d444b22bfdc0073"
+    }
+  ]
+}

@@ -20,7 +20,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.6</Mass>
-      <MarketValue>360</MarketValue>
+      <MarketValue>95</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>
@@ -56,7 +56,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.6</Mass>
-      <MarketValue>600</MarketValue>
+      <MarketValue>90</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>
@@ -92,7 +92,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.15000000000000002</Mass>
-      <MarketValue>300.0</MarketValue>
+      <MarketValue>60</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>
@@ -128,7 +128,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.15000000000000002</Mass>
-      <MarketValue>210.0</MarketValue>
+      <MarketValue>30</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>
@@ -164,7 +164,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.6000000000000001</Mass>
-      <MarketValue>420.0</MarketValue>
+      <MarketValue>38</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>
@@ -200,7 +200,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.15000000000000002</Mass>
-      <MarketValue>270.0</MarketValue>
+      <MarketValue>80</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>
@@ -236,7 +236,7 @@
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
       <Mass>0.6</Mass>
-      <MarketValue>600</MarketValue>
+      <MarketValue>65</MarketValue>
       <DeteriorationRate>1</DeteriorationRate>
       <Flammability>0.5</Flammability>
     </statBases>

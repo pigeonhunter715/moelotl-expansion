@@ -109,7 +109,16 @@ namespace MoeLotlExpansionTests
             Check(PendantManager.Instance.Start(pendant, pendant.Contents.First(), true).Accepted, "manual replaces pending automatic request");
             yield return 130;
             Check(pendant.Count(Def("MX_RecoveryPill")) == 2, "competing manual and auto consume one");
+            Check(!PendantManager.Instance.Start(pendant, pendant.Contents.First(), true).Accepted,
+                "manual pendant cannot bypass recovery cooldown");
+            qi.Energy = 0;
+            yield return 450;
+            Check(pendant.Count(Def("MX_RecoveryPill")) == 2 && policy.pendingMedicine == null,
+                "automatic recovery waits beyond ordinary delivery gap");
             policy.autoUse = false;
+            for (int i = 0; i < 210 && PendantManager.EffectRemaining(actor, Def("MX_RecoveryPill")) > 0; i++) yield return 10;
+            qi.Energy = 0;
+            Check(MedicineService.CanUse(pendant.Contents.First(), actor).Accepted, "recovery available after an hour");
 
             // One actual full-speed industrial-stove batch with four connected pillars.
             var stove = (Building_AlchemyStove_Industrial)ThingMaker.MakeThing(Def("Axolotl_AlchemyStove_Industrial"));
@@ -123,15 +132,15 @@ namespace MoeLotlExpansionTests
             stove.Action_ResetTargetPill(Def("MX_RecoveryPill"));
             var preparation = Make("MX_RecoveryPreparation", 5);
             stove.Action_AddRefineStuff(preparation);
-            stove.Comp_Refuelable.Refuel(92f);
+            stove.Comp_Refuelable.Refuel(62f);
             stove.Action_UpdateAlstState();
-            Check(stove.IsStart && stove.CurrentTargetPill_StuffCount == 5 && stove.CurrentTargetPill_ProgressMax == 6f && stove.Comp_Refuelable.Fuel == 92f,
+            Check(stove.IsStart && stove.CurrentTargetPill_StuffCount == 5 && stove.CurrentTargetPill_ProgressMax == 4f && stove.Comp_Refuelable.Fuel == 62f,
                 "four-pillar stove starts a five-preparation recovery batch with exact fuel");
             int recoveryBefore = map.listerThings.ThingsOfDef(Def("MX_RecoveryPill")).Sum(t => t.stackCount);
             int batchStart = Find.TickManager.TicksGame;
             var stoveTick = AccessTools.Method(typeof(Building_AlchemyStove_Industrial), "UpdateAlstProgressAndConsumeConnectDestFuel");
             int progressIntervals = 0;
-            for (; progressIntervals < 1083 && map.listerThings.ThingsOfDef(Def("MX_RecoveryPill")).Sum(t => t.stackCount) == recoveryBefore; progressIntervals++)
+            for (; progressIntervals < 723 && map.listerThings.ThingsOfDef(Def("MX_RecoveryPill")).Sum(t => t.stackCount) == recoveryBefore; progressIntervals++)
                 stoveTick.Invoke(stove, new object[] { 60 });
             int recoveryAfter = map.listerThings.ThingsOfDef(Def("MX_RecoveryPill")).Sum(t => t.stackCount);
             int progressTicks = progressIntervals * 60;
@@ -140,7 +149,7 @@ namespace MoeLotlExpansionTests
                 " progress=" + stove.CurrentTargetPill_Progress + " max=" + stove.CurrentTargetPill_ProgressMax + " running=" + stove.IsStart);
             Check(recoveryAfter == recoveryBefore + 50, "native stove produces a full fifty-pill batch over " + progressTicks + " simulated ticks");
             Check(stove.Comp_Refuelable.Fuel > 1.7f && stove.Comp_Refuelable.Fuel < 2.2f,
-                "native stove consumes about 90 fuel for a six-progress batch");
+                "native stove consumes about 60 fuel for a four-progress batch");
 
             var taiyinPill = Def("MX_TaiyinPill");
             stove.Action_ResetTargetPill(taiyinPill);

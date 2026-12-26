@@ -61,12 +61,12 @@
   <MX_MaliceStatus>煞气 {0}／容量 {1} ｜ 控制上限 {2} ｜ 聚煞预计补量 {3}</MX_MaliceStatus>
   <MX_Condition_MX_WarmingPill>低温持续5秒；无药效或维持到期。</MX_Condition_MX_WarmingPill>
   <MX_Condition_MX_CoolingPill>高温持续5秒；无药效或维持到期。</MX_Condition_MX_CoolingPill>
-  <MX_Condition_MX_RecoveryPill>螈气不超过30%且未满。</MX_Condition_MX_RecoveryPill>
+  <MX_Condition_MX_RecoveryPill>螈气不超过30%，调息1游戏小时后可再用。</MX_Condition_MX_RecoveryPill>
   <MX_Condition_MX_CombatPill>实际敌对战斗。12小时药效和6小时疲劳期间禁续。</MX_Condition_MX_CombatPill>
   <MX_Condition_MX_DispelPill>对螈僵执行耗气攻击；不因普通攻击服药。</MX_Condition_MX_DispelPill>
   <MX_Condition_MX_IndustryPill>清醒、未征召，正在工作或研究。</MX_Condition_MX_IndustryPill>
   <MX_Condition_MX_CapacityPill>己方螈僵；维持模式预约到期续服。</MX_Condition_MX_CapacityPill>
-  <MX_Condition_MX_PurifyPill>己方螈僵；动态封顶实际容量80%。</MX_Condition_MX_PurifyPill>
+  <MX_Condition_MX_PurifyPill>己方螈僵；动态封顶实际容量80%，持续5天。</MX_Condition_MX_PurifyPill>
   <MX_Condition_MX_GatherPill>煞气&lt;50%，至少增加200；6小时冷却。</MX_Condition_MX_GatherPill>
   <MX_Condition_MX_ReleasePill>仅手动；去除涤煞和夜叉并关闭对应自动规则。</MX_Condition_MX_ReleasePill>
   <MX_Condition_MX_RescuePill>仅己方螈僵狂暴；需开启总开关与本规则。</MX_Condition_MX_RescuePill>
@@ -75,4 +75,20 @@
   <MX_Condition_Axolotl_YakshaPearl>正常己方螈僵；安魂后须手动重新开启。</MX_Condition_Axolotl_YakshaPearl>
   <MX_PendantProtection>螈气护盾容量 +{0}，外部伤害 -{1}%</MX_PendantProtection>
   <MX_StoredMedicine>药仓：{0}／60枚，{1}／6种。</MX_StoredMedicine>
+  <MX_BagCapacity>库存  {0} / 60 枚  ·  {1} / 6 种</MX_BagCapacity>
+  <MX_BagStockHeading>库存 / 目标</MX_BagStockHeading>
+  <MX_BagTitle>随身药仓</MX_BagTitle>
+  <MX_BagMissing>待补  {0} 枚</MX_BagMissing>
+  <MX_BagEmpty>空药格 {0}   ·   选择丹药</MX_BagEmpty>
+  <MX_BagIdle>暂无药效</MX_BagIdle>
+  <MX_BagStock>库存 {0} 枚  ·  目标 {1} 枚</MX_BagStock>
+  <MX_BagSending>送药中</MX_BagSending>
+  <MX_BagCooldown>调息中  {0}</MX_BagCooldown>
+  <MX_BagChooseHint>选择要放入此格的丹药，初始目标为 0。</MX_BagChooseHint>
+  <MX_BagChange>换药</MX_BagChange>
+  <MX_BagTargetSum>目标合计  {0} / 60</MX_BagTargetSum>
+  <MX_BagMasterOff>自动用药已关闭</MX_BagMasterOff>
+  <MX_BagCondition>用药条件</MX_BagCondition>
+  <MX_BagCopied>已复制玉佩用药方案。</MX_BagCopied>
+  <MX_BagConfirmUnload>卸出玉佩中的全部 {0} 枚丹药？这会取消正在进行的送药，保留用药和补货设置。</MX_BagConfirmUnload>
 </LanguageData>

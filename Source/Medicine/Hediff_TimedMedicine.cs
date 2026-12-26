@@ -11,9 +11,7 @@ namespace MoeLotlExpansion
         public long ExpiresAtTick => expiresAtTick;
         public int RemainingTicks => MedicineRules.Remaining(expiresAtTick, Find.TickManager.TicksGame);
 
-        // Recovery is instant now. Any legacy saved cooldown hediff must expire on load.
-        public override bool ShouldRemove =>
-            def.defName == "MX_RecoveryEffect" || RemainingTicks <= 0 || base.ShouldRemove;
+        public override bool ShouldRemove => RemainingTicks <= 0 || base.ShouldRemove;
         public override HediffStage CurStage => RemainingTicks > 0 ? base.CurStage : null;
         protected override void OnStageIndexChanged(int stageIndex)
         {
@@ -43,6 +41,9 @@ namespace MoeLotlExpansion
         {
             base.ExposeData();
             Scribe_Values.Look(ref expiresAtTick, "mxExpiresAtTick", 0L);
+            // Older saves may still contain a six-hour recovery lockout.
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && def.defName == "MX_RecoveryEffect")
+                expiresAtTick = Math.Min(expiresAtTick, (long)Find.TickManager.TicksGame + MedicineRules.TicksPerHour);
         }
     }
 }
