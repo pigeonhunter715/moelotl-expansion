@@ -45,7 +45,7 @@ namespace MoeLotlExpansionTests
         private MedicinePendant pendant;
         private bool busy;
         private float captureAt;
-        private int panelStep;
+        private int panelStep = -2;
         public SmokeGame(Game game) { }
         private static ThingDef Def(string name) => DefDatabase<ThingDef>.GetNamed(name);
         private static Thing Pill(string key, int count = 2)
@@ -77,7 +77,15 @@ namespace MoeLotlExpansionTests
                 else if (stage == 8 && Time.realtimeSinceStartup >= captureAt)
                 {
                     // Separate frames so CaptureScreenshot has completed before replacing the window.
-                    if (panelStep == 0 || panelStep == 2)
+                    if (panelStep == -2)
+                    {
+                        var dialog = Find.WindowStack.WindowOfType<Dialog_MedicinePendant>();
+                        var slots = (List<ThingDef>)AccessTools.Field(typeof(Dialog_MedicinePendant), "slots").GetValue(dialog);
+                        AccessTools.Method(typeof(Dialog_MedicinePendant), "Select").Invoke(dialog, new object[] { slots.IndexOf(Def("MX_CombatPill")) });
+                    }
+                    else if (panelStep == -1)
+                        ScreenCapture.CaptureScreenshot(Path.Combine(GenFilePaths.SaveDataFolderPath, "pendant-combat.png"));
+                    else if (panelStep == 0 || panelStep == 2)
                     {
                         var dialog = Find.WindowStack.WindowOfType<Dialog_MedicinePendant>();
                         SmokeLog.Check(dialog != null, panelStep == 0 ? "stocked pendant opens" : "zombie pendant opens");
@@ -114,6 +122,13 @@ namespace MoeLotlExpansionTests
         private void RunInitial()
         {
             SmokeLog.Write("MAP_READY");
+            var summary = AccessTools.Method(typeof(Dialog_MedicinePendant), "EffectSummary");
+            foreach (var med in MedicineCatalog.All.Where(d => d.defName.StartsWith("MX_")))
+            {
+                var brief = (string)summary.Invoke(null, new object[] { med });
+                SmokeLog.Check(!string.IsNullOrWhiteSpace(brief) && brief.Length < med.description.Length &&
+                    med.description.EndsWith(brief, StringComparison.Ordinal), med.defName + " separates story and effect");
+            }
             SmokeLog.Write("PANEL_LANGUAGE " + LanguageDatabase.activeLanguage.folderName + " " + "MX_BagTitle".Translate());
             Map map = Find.CurrentMap;
             living = PawnGenerator.GeneratePawn(DefDatabase<PawnKindDef>.GetNamed("AxolotlCombatant_Physics"), Faction.OfPlayer);

@@ -3,7 +3,7 @@
   <ThingDef>
     <defName>MX_TaiyinPreparation</defName>
     <label>太阴丹胚</label>
-    <description>在捣药台配成太阴丹胚 ×1。将太阴丹胚 ×1 投入通天仪，累计有效炼制时间满一个游戏年后可炼成太阴丹 ×1。</description>
+    <description>封炉的头一夜，守炉人听见里面有人叩门。师父让他记下时辰，在旁边添了一行小字。&#xA;&#xA;“来年今日，方可开门。”&#xA;&#xA;将太阴丹胚 ×1 投入通天仪，累计炼制60天，得太阴丹 ×1。停炉期间不计时。丹胚不可直接服用。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>

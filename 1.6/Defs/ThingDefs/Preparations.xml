@@ -3,7 +3,7 @@
   <ThingDef>
     <defName>MX_RecoveryPreparation</defName>
     <label>回气丹剂</label>
-    <description>在捣药台配制回气丹剂 ×1。将回气丹剂 ×5 投入通天鼎或通天仪，可炼成回气丹 ×50。丹剂不可直接服用。</description>
+    <description>玉琼粉磨得极细，沾在指腹上，顺着指纹泛起一点青光。&#xA;&#xA;将回气丹剂 ×5 投入通天鼎或通天仪，可炼成回气丹 ×50。丹剂不可直接服用。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -39,7 +39,7 @@
   <ThingDef>
     <defName>MX_CombatPreparation</defName>
     <label>临战丹剂</label>
-    <description>在捣药台配制临战丹剂 ×1。将临战丹剂 ×5 投入通天鼎或通天仪，可炼成临战丹 ×25。丹剂不可直接服用。</description>
+    <description>精神叶捣烂了，仍压不住桃木那股苦味。&#xA;&#xA;将临战丹剂 ×5 投入通天鼎或通天仪，可炼成临战丹 ×25。丹剂不可直接服用。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -75,7 +75,7 @@
   <ThingDef>
     <defName>MX_CapacityPreparation</defName>
     <label>纳煞丹剂</label>
-    <description>在捣药台配制纳煞丹剂 ×1。将纳煞丹剂 ×5 投入通天鼎或通天仪，可炼成纳煞丹 ×3。丹剂不可直接服用。</description>
+    <description>一截不化骨，捣尽了仍能从药泥里挑出几缕白丝。&#xA;&#xA;将纳煞丹剂 ×5 投入通天鼎或通天仪，可炼成纳煞丹 ×3。丹剂不可直接服用。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -111,7 +111,7 @@
   <ThingDef>
     <defName>MX_PurifyPreparation</defName>
     <label>涤煞丹剂</label>
-    <description>在捣药台配制涤煞丹剂 ×1。将涤煞丹剂 ×5 投入通天鼎或通天仪，可炼成涤煞丹 ×3。丹剂不可直接服用。</description>
+    <description>桃木末吸饱了鸡血，捣杵每落一次，便腾起一股热气。&#xA;&#xA;将涤煞丹剂 ×5 投入通天鼎或通天仪，可炼成涤煞丹 ×3。丹剂不可直接服用。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -147,7 +147,7 @@
   <ThingDef>
     <defName>MX_GatherPreparation</defName>
     <label>聚煞丹剂</label>
-    <description>在捣药台配制聚煞丹剂 ×1。将聚煞丹剂 ×5 投入通天鼎或通天仪，可炼成聚煞丹 ×30。丹剂不可直接服用。</description>
+    <description>虫血渗入阴沉木末，药钵外壁很快便凝了一层水珠。&#xA;&#xA;将聚煞丹剂 ×5 投入通天鼎或通天仪，可炼成聚煞丹 ×30。丹剂不可直接服用。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -183,7 +183,7 @@
   <ThingDef>
     <defName>MX_RescuePreparation</defName>
     <label>安魂丹剂</label>
-    <description>在捣药台配制安魂丹剂 ×1。将安魂丹剂 ×5 投入通天鼎或通天仪，可炼成安魂丹 ×10。丹剂不可直接服用。</description>
+    <description>别的丹剂都按炉次排在架上，安魂丹剂独占了离炉口最近的那一格。&#xA;&#xA;将安魂丹剂 ×5 投入通天鼎或通天仪，可炼成安魂丹 ×10。丹剂不可直接服用。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -219,7 +219,7 @@
   <ThingDef>
     <defName>MX_DispelPreparation</defName>
     <label>镇煞丹剂</label>
-    <description>在捣药台配制镇煞丹剂 ×1。将镇煞丹剂 ×5 投入通天鼎或通天仪，可炼成镇煞丹 ×25。丹剂不可直接服用。</description>
+    <description>金粉沉得快。老师傅总要亲自刮一遍钵底，才肯封炉。&#xA;&#xA;将镇煞丹剂 ×5 投入通天鼎或通天仪，可炼成镇煞丹 ×25。丹剂不可直接服用。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>

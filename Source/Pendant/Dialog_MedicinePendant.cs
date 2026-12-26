@@ -288,7 +288,7 @@ namespace MoeLotlExpansion
                 if (pendant.Count(med) > 0 || entry.target > 0) Reject("MX_ClearSlotFirst");
                 else { choosing = true; choicesScroll = Vector2.zero; }
             }
-            Paragraph(new Rect(x, y + 75, w, 88), med.description);
+            Paragraph(new Rect(x, y + 75, w, 88), EffectSummary(med), med.description);
             Widgets.DrawBoxSolid(new Rect(x, y + 172, w, 1), Edge);
             Label(new Rect(x, y + 182, w, 25), "MX_ColumnRefillTarget".Translate(), Ink);
             Label(new Rect(x + 132, y + 182, w - 132, 25), "MX_BagTargetSum".Translate(policy.entries.Sum(e => e.target)), Muted, TextAnchor.MiddleRight);
@@ -392,14 +392,24 @@ namespace MoeLotlExpansion
             return enabled && Widgets.ButtonInvisible(rect);
         }
 
-        private static void Paragraph(Rect rect, string value)
+        // The final paragraph of our pills is the practical effect. Keep the
+        // full story in the tooltip and leave other mods' descriptions intact.
+        private static string EffectSummary(ThingDef med)
+        {
+            string full = med.description ?? string.Empty;
+            if (!med.defName.StartsWith("MX_")) return full;
+            int split = full.LastIndexOf("\n\n", System.StringComparison.Ordinal);
+            return split < 0 ? full : full.Substring(split + 2);
+        }
+
+        private static void Paragraph(Rect rect, string value, string tooltip = null)
         {
             Text.WordWrap = true;
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Muted;
             if (Text.CalcHeight(value, rect.width) > rect.height) Text.Font = GameFont.Tiny;
             Widgets.Label(rect, value);
-            TooltipHandler.TipRegion(rect, value);
+            TooltipHandler.TipRegion(rect, tooltip ?? value);
             Text.Font = GameFont.Small;
             Text.WordWrap = false;
             Text.Anchor = TextAnchor.MiddleLeft;

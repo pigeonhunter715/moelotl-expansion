@@ -10,11 +10,11 @@
   <MX_TaiyinReasonMeridians>死脉未达八脉（当前严重度 {0}，需要 5）。</MX_TaiyinReasonMeridians>
   <MX_TaiyinReasonNotKind>缺少「善良」特性。</MX_TaiyinReasonNotKind>
   <MX_TaiyinReasonKills>成为螈僵后累计击杀人类不足 1,000。</MX_TaiyinReasonKills>
-  <MX_TaiyinEligible>全部资格条件满足。</MX_TaiyinEligible>
-  <MX_TaiyinKillsStatus>螈僵人类击杀：{0} / {1}</MX_TaiyinKillsStatus>
+  <MX_TaiyinEligible>死脉已通，心中尚存善念。已满足全部蜕变条件。</MX_TaiyinEligible>
+  <MX_TaiyinKillsStatus>成为螈僵后击杀的人类数为 {0} / {1}。</MX_TaiyinKillsStatus>
   <MX_TaiyinResultImmortal>蜕变为太阴仙体。</MX_TaiyinResultImmortal>
   <MX_TaiyinResultDeath>当场死亡。</MX_TaiyinResultDeath>
-  <MX_TaiyinConfirmText>目标：{0}&#xA;&#xA;资格：&#xA;{1}&#xA;&#xA;结算：{2}&#xA;&#xA;确认后消耗 1 枚太阴丹。</MX_TaiyinConfirmText>
+  <MX_TaiyinConfirmText>{0} 若此刻服下太阴丹，将{2}&#xA;&#xA;{1}&#xA;&#xA;吞服时消耗1枚太阴丹，并再次核对资格。若有一项不符，服用者便会当场死亡，飞僵也无法再生。</MX_TaiyinConfirmText>
   <MX_TaiyinConfirmTitle>太阴丹</MX_TaiyinConfirmTitle>
   <MX_TaiyinConfirm>确认服用</MX_TaiyinConfirm>
   <MX_TaiyinCancel>取消</MX_TaiyinCancel>

@@ -3,7 +3,7 @@
   <ThingDef>
     <defName>MX_WarmingPill</defName>
     <label>暖脉丹</label>
-    <description>以桃木正气温养经脉的前期丹药。活体萌螈服用后最低舒适温度降低10℃，持续2天；不治疗失温或冻伤。重复使用只刷新时长。</description>
+    <description>守夜的萌螈有个习惯。交班时，先把一枚暖脉丹塞进来人的手心，再把那杆冻得粘手的枪递过去。&#xA;&#xA;活体萌螈服下后，桃木的正气温养经脉，最低舒适温度降低10℃，持续2天。再服时药效从头计时，不能治疗失温或冻伤。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -51,7 +51,7 @@
   <ThingDef>
     <defName>MX_CoolingPill</defName>
     <label>清暑丹</label>
-    <description>以阴沉木调和暑热的前期丹药。活体萌螈服用后最高舒适温度提高10℃，持续2天；不治疗中暑、不增加煞气。重复使用只刷新时长。</description>
+    <description>阴沉木的涩味一散，鳃边便泛起一阵清凉，像是把脑袋探进了背阴的溪水里。&#xA;&#xA;活体萌螈服下后，最高舒适温度提高10℃，持续2天。再服时药效从头计时。不会增添煞气，也不能治疗中暑。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -99,7 +99,7 @@
   <ThingDef>
     <defName>MX_IndustryPill</defName>
     <label>百工丹</label>
-    <description>温和提振专注的日常丹药。活体萌螈服用后全局工作速度×1.10，通用工作速度（含手工制作）、建造和研究速度各额外×1.05（综合×1.155），持续1天。无需开脉，不成瘾，重复使用只刷新时长。</description>
+    <description>药师请木匠试了枚百工丹，约好午后来问药效。午后敲门，没人应。绕到窗下一看，木匠正给新桌子刨边，刨花已经没过了脚背。&#xA;&#xA;活体萌螈无需开脉即可服用。1天内全局工作速度提高10%，通用工作（含手工）、建造和研究速度再提高5%，合计提高15.5%。不成瘾，再服时药效从头计时。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -147,7 +147,7 @@
   <ThingDef>
     <defName>MX_RecoveryPill</defName>
     <label>回气丹</label>
-    <description>即时回复最大螈气的20%，每枚最多100点，按实际缺口结算。服用后需间隔1游戏小时，玉佩与自服共用冷却。服用者须有一级以上仍可运转的灵螈脉络。</description>
+    <description>脉中螈气将尽，剑上的光也跟着暗了。咽下一枚，便能看见一点微光从剑柄一路游回剑尖。&#xA;&#xA;活体萌螈须有至少一级能运转的灵螈脉络。立即回复螈气上限的20%，最多100点，不超过当前缺口。服后须调息1小时。自行服用和玉佩送服共用这一间隔。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -212,7 +212,7 @@
   <ThingDef>
     <defName>MX_CombatPill</defName>
     <label>临战丹</label>
-    <description>持续12小时。近战伤害×1.15，移速×1.10，瞄准时间×0.90，承伤×0.95。疼痛休克阈值+8个百分点，精神崩溃临界值降低5个百分点，近战命中和射击精度各+2点。随后6小时工作速度×0.90。药效和疲劳期间禁用。服用者须有一级以上仍可运转的灵螈脉络。</description>
+    <description>“吃了这丹，一口气追过了两座山。”&#xA;“那你怎么回来的？”&#xA;“他们轮流背我。”&#xA;&#xA;活体萌螈须有至少一级能运转的灵螈脉络。12小时内近战伤害+15%，移速+10%，瞄准时间−10%，承伤−5%，近战命中与射击精度各+2点。疼痛休克阈值提高8个百分点，精神崩溃临界值降低5个百分点。随后疲劳6小时，工作速度−10%。全程不可再服。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -276,7 +276,7 @@
   <ThingDef>
     <defName>MX_CapacityPill</defName>
     <label>纳煞丹</label>
-    <description>煞气稳定容量×1.25，持续10天。当前煞气不变。到期前24小时及1小时提示；到期容量下降可能导致超限。</description>
+    <description>小徒弟问，纳煞和聚煞有什么分别。师父取来一只大碗，把小碗里的水一滴不剩地倒了进去。&#xA;“这便是纳煞。”&#xA;&#xA;螈僵服下后，煞气稳定容量提高25%，持续10天，已有煞气不变。药效一过，原本容得下的煞气可能使螈僵陷入狂暴。己方螈僵的药效到期前24小时和1小时各有一次提醒。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -344,7 +344,7 @@
   <ThingDef>
     <defName>MX_PurifyPill</defName>
     <label>涤煞丹</label>
-    <description>持续5天，将当前煞气硬封顶至实时稳定容量的80%。低于上限不补煞。容量低于375时暂时抑制夜叉珍珠300下限，保留珍珠增长系数和剩余时长；不直接解除狂暴。</description>
+    <description>药师在丹上画了一圈回纹，偏在末尾留了道窄缝。多出来的煞气，便从这里一丝丝地散了。&#xA;&#xA;螈僵服下后的5天内，煞气最多保留当前稳定容量的80%。容量变化时上限随之变化，煞气不足时不会补充。容量低于375时，夜叉珍珠的300点下限暂时失效，增长倍率与计时照常。不能解除已经发作的狂暴。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -412,7 +412,7 @@
   <ThingDef>
     <defName>MX_GatherPill</defName>
     <label>聚煞丹</label>
-    <description>服用后6小时内煞气增长×1.50。服用时即时补充最多300点煞气，补至容量的90%为止。涤煞丹生效时，补至容量的80%为止。冷却6小时。</description>
+    <description>师父提起水壶，往大碗里添了些水。&#xA;“这便是聚煞。”&#xA;小徒弟伸手去接壶，师父却把壶收了回去。&#xA;“留些空，待会儿还要走山路。”&#xA;&#xA;螈僵服下后，立即补充最多300点煞气，补至稳定容量的90%为止。涤煞丹生效时最多补至80%。随后6小时内煞气增长加快50%，期间不能再服。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -480,7 +480,7 @@
   <ThingDef>
     <defName>MX_ReleasePill</defName>
     <label>归真丹</label>
-    <description>移除涤煞丹和夜叉珍珠的全部药效，保留服药前显示的煞气以及纳煞药效。没有这两种状态时不能使用。</description>
+    <description>夜叉珍珠那阵嘶哑的嗡鸣终于停了。她在檐下坐了很久，听见雨水从一片瓦上滴到另一片瓦上。&#xA;&#xA;仅供受涤煞丹或夜叉珍珠影响的螈僵手动使用。解除这两种药效，关闭玉佩中相应的自动用药规则。保留服药时的煞气和纳煞丹药效。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -530,7 +530,7 @@
   <ThingDef>
     <defName>MX_RescuePill</defName>
     <label>安魂丹</label>
-    <description>只可用于己方狂暴中的螈僵。先移除夜叉珍珠，再将煞气清零、解除螈僵狂暴并停止旧攻击。保留涤煞和纳煞；不改变归属。由其他角色贴身喂服120 ticks，受打断不耗药。</description>
+    <description>“还认得我吗？”&#xA;&#xA;螈僵没答话。它慢慢松开手，把那人被自己捏青的手腕捧到嘴边，轻轻吹了吹。&#xA;&#xA;仅用于正在狂暴的己方螈僵。服下后移除夜叉珍珠的药效，清空煞气，停止攻击并恢复控制。保留纳煞和涤煞药效。贴身喂药需120刻，中断不耗药。玉佩可应急送药，须事先开启自动用药和安魂丹规则。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>
@@ -596,7 +596,7 @@
   <ThingDef>
     <defName>MX_DispelPill</defName>
     <label>镇煞丹</label>
-    <description>药效12小时。耗气攻击实中螈僵时，每次散去10点基础煞气，目标数量不限。同一目标的两次独立攻击至少间隔30游戏刻，同一次连击或齐射中的实际命中逐次结算。沿用本体飞僵和散煞倍率，以及夜叉珍珠的保底规则。攻击落空、护盾耗气、位移和持续伤害均不散煞。</description>
+    <description>丹上那柄小剑，是用鸡血调了金粉，一笔画成的。药力随螈气附上兵刃，斩入阴煞时，偶尔能听见火星落进水里的声响。&#xA;&#xA;活体萌螈须有至少一级能运转的灵螈脉络。12小时内，耗气攻击每次击中螈僵额外散煞10点，受飞僵抗性、散煞倍率和夜叉珍珠下限影响。对同一目标的独立攻击须间隔30刻，连击和齐射逐次计算。落空、护盾耗气、位移和持续伤害均不触发。</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <altitudeLayer>Item</altitudeLayer>

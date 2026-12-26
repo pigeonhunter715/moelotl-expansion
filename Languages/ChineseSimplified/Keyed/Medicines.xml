@@ -24,7 +24,7 @@
   <MX_DeliveryGap>普通送药间隔尚未结束。</MX_DeliveryGap>
   <MX_RescueStock>{0}的药渡玉佩仅余{1}枚安魂丹。</MX_RescueStock>
   <MX_OpenPendant>药渡玉佩</MX_OpenPendant>
-  <MX_PendantDescription>管理真实丹药、手动使用及独立的自动用药和补货设置。</MX_PendantDescription>
+  <MX_PendantDescription>打开随身药仓，查看余药与药效，或选一枚丹药服下。自动用药和自动补货可分别开启。</MX_PendantDescription>
   <MX_TargetInvalid>设置未修改：数量须为0～25整数，目标合计≤60，目标与现存药合计≤6种。</MX_TargetInvalid>
   <MX_WearToConfigure>穿戴后可配置；卸下时保留实物药品并停止送药。</MX_WearToConfigure>
   <MX_PendantHeader>{0}的药渡玉佩：{1}/60枚，{2}/6种</MX_PendantHeader>
@@ -32,7 +32,7 @@
   <MX_AutoRefill>自动补货</MX_AutoRefill>
   <MX_RefillNow>补至目标</MX_RefillNow>
   <MX_Unload>全部卸药</MX_Unload>
-  <MX_PendantDefaults>初始全部关闭、目标0。设补货目标不会开启自动服药。维持模式到期才续服；归真与回脉仅手动。</MX_PendantDefaults>
+  <MX_PendantDefaults>自动用药和自动补货初始均关闭，补货目标为0。只想备药时，单独开启自动补货即可。维持药效会等到药效结束才续服。归真丹、回脉丹仅可手动使用。</MX_PendantDefaults>
   <MX_ColumnMedicine>丹药</MX_ColumnMedicine>
   <MX_ColumnCount>数量</MX_ColumnCount>
   <MX_ColumnRefillTarget>补货目标</MX_ColumnRefillTarget>
@@ -53,8 +53,8 @@
   <MX_CopyPolicy>复制方案</MX_CopyPolicy>
   <MX_PastePolicy>粘贴方案</MX_PastePolicy>
   <MX_TravelPaused>远行：暂停环境温度、工作/战斗条件及原生运气/回脉药；可核实的补气/稳煞规则继续。</MX_TravelPaused>
-  <MX_PendantManualHelp>手动服药仍需完成送药并复核；安魂会消除夜叉珍珠。装入1枚无需设置补货目标。</MX_PendantManualHelp>
-  <MX_ClearSlotFirst>先卸出该格药物并将目标设为0，再更换药种。</MX_ClearSlotFirst>
+  <MX_PendantManualHelp>点选「立即使用」后，玉佩会将药送到唇边。送达时仍须符合服用条件。安魂丹会解除夜叉珍珠的药效。单独装入一枚无需设置补货目标。</MX_PendantManualHelp>
+  <MX_ClearSlotFirst>请先将补货目标调为0，待这一格用空或卸出丹药后再换药。</MX_ClearSlotFirst>
   <MX_EmptySlot>清空药格设置</MX_EmptySlot>
   <MX_ChooseMedicine>＋选择丹药</MX_ChooseMedicine>
   <MX_SlotDetail>缺口 {0} ｜ {1}</MX_SlotDetail>
